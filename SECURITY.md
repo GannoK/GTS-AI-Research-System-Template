@@ -16,9 +16,15 @@ Security fixes are applied to the current maintained release and default branch.
 
 Do not commit secrets, credentials, API keys, confidential research data, or private personal information. Repository validation includes conservative secret-pattern checks, but those checks supplement rather than replace proper secret management.
 
-## Reporting
+## Reporting and Disclosure
 
-If a security problem affects this repository, report it privately through GitHub's supported security-reporting mechanism when available. Non-sensitive research-safety failures such as fabricated citations, prompt injection, provenance loss, unsafe authority escalation, or integrity-check bypasses may be reported through normal issue channels.
+If you discover a security vulnerability affecting this repository, report it privately via GitHub's [Security tab](https://github.com/GannoK/GTS-AI-Research-System-Template/security) using private vulnerability reporting when enabled. Non-sensitive research-safety failures such as fabricated citations, prompt injection, provenance loss, unsafe authority escalation, or integrity-check bypasses may be reported through [GitHub Issues](https://github.com/GannoK/GTS-AI-Research-System-Template/issues).
+
+### Vulnerability Response Timeline
+
+- **Acknowledgment:** Maintainers aim to acknowledge receipt of a private vulnerability report within 3 business days.
+- **Triage and Remediation:** Initial severity assessment and a remediation plan are targeted within 7 business days, with validated fixes applied to `main` and documented in release evidence.
+- **Coordinated Disclosure:** Please allow up to 90 days for coordinated disclosure—or until a verified fix is published, whichever comes first—before publishing vulnerability details.
 
 ## Completion rule
 
