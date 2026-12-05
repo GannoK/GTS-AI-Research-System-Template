@@ -1,0 +1,13 @@
+GTS Documentation & Methodology Non-Competing License (Tier 1B)
+Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
+
+Permission is granted to copy, distribute, adapt, and load these methodology
+guides, prompts, and research templates into local or cloud AI assistants for
+internal research, educational, personal, and non-competing commercial projects,
+provided attribution and provenance notices are preserved.
+
+Offering a competing commercial research-template product, managed research
+framework service, or rebranded redistribution of Tier 1B methodology packs
+without separate written authorization from Guild Technology Solutions is
+prohibited. Machine-readable schemas and core validators designated as Apache-2.0
+in REUSE.toml remain governed solely by Apache-2.0.

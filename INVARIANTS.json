@@ -72,5 +72,53 @@
       "statement": "Reproducibility is preserved where practical and proportional to consequence.",
       "operator_override": "REQUIRES_PARENT_ARCHITECTURE_REVIEW"
     }
-  ]
+  ],
+  "crosswalks": {
+    "epistemic_tags": {
+      "[VERIFIED]": {
+        "starter_pack_tag": "VERIFIED",
+        "guild_workflow_state": "CURRENT_VERIFIED",
+        "psi_maturity_equivalent": "ESTABLISHED_OR_ACCEPTED",
+        "requires_raw_artifact_sha256": true
+      },
+      "[PRIOR-EVIDENCE]": {
+        "starter_pack_tag": "DOCUMENTED PRIOR EVIDENCE",
+        "guild_workflow_state": "APPROVED_HISTORICAL",
+        "psi_maturity_equivalent": "PROVISIONAL",
+        "requires_raw_artifact_sha256": false
+      },
+      "[USER-INPUT]": {
+        "starter_pack_tag": "USER-PROVIDED",
+        "guild_workflow_state": "PROPOSED_OPERATOR_SCOPE",
+        "psi_maturity_equivalent": "HYPOTHESIS_UNTESTED",
+        "requires_raw_artifact_sha256": false
+      },
+      "[INFERENCE]": {
+        "starter_pack_tag": "INFERENCE",
+        "guild_workflow_state": "INFERRED",
+        "psi_maturity_equivalent": "EXPERIMENTAL_HYPOTHESIS",
+        "requires_raw_artifact_sha256": false
+      },
+      "[UNKNOWN]": {
+        "starter_pack_tag": "UNKNOWN",
+        "guild_workflow_state": "NOT_RUN_OR_BLOCKED",
+        "psi_maturity_equivalent": "SPECULATIVE",
+        "requires_raw_artifact_sha256": false
+      }
+    },
+    "assurance_to_rigor_profiles": {
+      "STARTER": {
+        "rigor_profile": "EXPLORATORY",
+        "production_or_waiver_allowed": false
+      },
+      "PRODUCTION": {
+        "rigor_profile": "EVIDENCE-BASED",
+        "production_or_waiver_allowed": true
+      },
+      "HIGH ASSURANCE": {
+        "rigor_profile": "HIGH ASSURANCE",
+        "production_or_waiver_allowed": true
+      }
+    }
+  }
 }

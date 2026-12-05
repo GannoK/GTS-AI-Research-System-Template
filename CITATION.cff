@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Gannon"
     given-names: "Kyle"
-version: "0.2.1"
+version: "0.3.0"
 date-released: "2026-10-10"
 repository-code: "https://github.com/GannoK/GTS-AI-Research-System-Template"
 license-url: "https://github.com/GannoK/GTS-AI-Research-System-Template/blob/main/LICENSE"

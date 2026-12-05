@@ -1,45 +1,24 @@
-GTS AI RESEARCH SYSTEM TEMPLATE
-PROPRIETARY LICENSE AND RESERVATION OF RIGHTS
+GTS AI RESEARCH SYSTEM TEMPLATE — RELEASED DISTRIBUTION (v0.3.0+)
 
-Copyright © 2026 Kyle Gannon. All Rights Reserved.
+Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-1. OWNERSHIP
-The copyrightable software, documentation, research structures, prompts, templates, methodologies, examples, tooling, and other original materials in this repository (collectively, the "Project Materials") are proprietary to Kyle Gannon unless a file or notice expressly identifies a different rights holder or license.
+This repository uses dual-tier licensing governed by REUSE.toml and LICENSES/:
 
-2. NO PUBLIC LICENSE GRANT
-This repository is not open source and current v0.2.0+ distributions are not offered under a Creative Commons, permissive, copyleft, or other public software/content license. Except for rights necessarily granted through the hosting platform's terms, rights arising under applicable law, or rights expressly granted in a separate written agreement or authorization from the rights holder, no permission is granted to copy, reproduce, modify, adapt, distribute, publish, sublicense, sell, commercialize, create derivative works from, or otherwise exploit the Project Materials.
+1. TIER 1A — SCHEMAS, CONTRACTS, AND CORE VALIDATORS (Apache-2.0)
+   Machine-readable schemas, invariant definitions, crosswalks, and core
+   validation modules designated under Apache-2.0 in REUSE.toml are licensed
+   under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
 
-3. AUTHORIZED ACCESS AND USE
-Access to this repository does not transfer ownership or grant a commercial license. A person specifically authorized to use or work on the Project Materials may do so only within the scope of that authorization and any applicable employment, contractor, contributor, confidentiality, IP-assignment, commercial, or other written agreement. Authorization may be limited or withdrawn prospectively subject to any controlling agreement.
+2. TIER 1B — METHODOLOGY PACKS, COMPILERS, AND BUILD/EVAL TOOLING
+   Methodology guides, prompts, templates, distribution/sync/upgrade tooling,
+   and evaluation harnesses are governed by FSL-1.1-ALv2 and
+   LicenseRef-GTS-Docs-NonCompeting (see LICENSES/FSL-1.1-ALv2.txt and
+   LICENSES/LicenseRef-GTS-Docs-NonCompeting.txt). Non-competing personal,
+   research, and internal/external workflow adoption is permitted subject to
+   those terms; competing commercial research-template offerings or rebranded
+   resales of Tier 1B materials require separate written authorization.
 
-4. CONTRIBUTIONS
-No contribution, pull request, commit, issue submission, document, code submission, example, or other material is accepted as transferring or licensing intellectual-property rights merely because it is submitted to this repository. Contributors must execute the applicable written contributor, employment, contractor, or IP-assignment agreement before material is relied upon as project-owned IP.
-
-5. THIRD-PARTY MATERIALS
-Third-party software, standards, quotations, trademarks, documentation, data, or other materials remain subject to their own rights and licenses. See THIRD_PARTY_NOTICES.md. Nothing in this license expands rights in third-party material.
-
-6. TRADEMARKS AND PATENTS
-No trademark, trade-name, logo, patent, publicity, privacy, or other right is granted except by an express written agreement from the applicable rights holder.
-
-7. CONFIDENTIALITY
-This license does not by itself create an NDA or confidentiality obligation. Confidentiality obligations must arise from a separate agreement, applicable law, or another enforceable duty.
-
-8. TERMINATION OF AUTHORIZATION
-Any permission granted outside a separate controlling agreement terminates automatically upon material breach of these terms or withdrawal of that permission by the rights holder. Termination does not affect accrued rights or remedies and does not alter the terms of a separate signed agreement.
-
-9. DISCLAIMER
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE PROJECT MATERIALS ARE PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, OR NON-INFRINGEMENT.
-
-10. LIMITATION OF LIABILITY
-TO THE MAXIMUM EXTENT PERMITTED BY LAW, THE RIGHTS HOLDER WILL NOT BE LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES ARISING FROM ACCESS TO OR USE OF THE PROJECT MATERIALS EXCEPT TO THE EXTENT A SEPARATE SIGNED AGREEMENT EXPRESSLY PROVIDES OTHERWISE.
-
-11. NO WAIVER; SEVERABILITY
-Failure to enforce a right is not a waiver. If a provision is held unenforceable, it will be limited or severed to the minimum extent necessary while the remaining provisions continue in effect.
-
-12. SEPARATE AGREEMENTS CONTROL
-A signed employment, contractor, contributor, commercial-license, publishing, investment, royalty, revenue-share, confidentiality, or other agreement may grant additional rights or impose additional obligations. If such an agreement expressly conflicts with this repository license, that signed agreement controls for the parties and subject matter it covers.
-
-13. HISTORICAL LICENSING
-Earlier v0.1.0 distributions of this project were offered by the copyright owner under Creative Commons Attribution 4.0 International (CC BY 4.0). Those valid historical grants are not retroactively revoked. Current licensing boundaries are documented in LICENSE_HISTORY.md.
-
-For commercial licensing or other permissions, a separate written agreement is required.
+3. HISTORICAL v0.1.0 LICENSING
+   Earlier v0.1.0 distributions were offered under Creative Commons Attribution
+   4.0 International (CC BY 4.0). Those valid historical grants are not
+   retroactively revoked. See LICENSE_HISTORY.md and HISTORICAL_PATHS.json.

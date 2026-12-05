@@ -19,4 +19,4 @@ For your first research project, follow the [setup guide](INSTALL_INTO_YOUR_RESE
 
 For a reusable domain template, read the [derivative contract](DERIVATIVE_CONTRACT.md). A qualified derivative requires an existing released parent with a matching version, tag, checked-out commit, and hashes. Unspecified domain requirements remain unresolved draft work.
 
-The last declared release is v0.2.1. This checkout contains unreleased hardening planned for v0.3.0; it cannot yet serve as a released, qualified derivative parent. See [canonical metadata](AIRST_METADATA.json).
+Release v0.3.0 is declared (`RELEASED`) in [canonical metadata](AIRST_METADATA.json) under the dual-tier licensing structure defined in `REUSE.toml` and `LICENSE`.

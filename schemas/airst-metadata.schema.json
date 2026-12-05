@@ -148,7 +148,10 @@
       "const": "ADOPT -> PROFILE -> EXTEND -> BUILD"
     },
     "license": {
-      "const": "Proprietary-All-Rights-Reserved"
+      "enum": [
+        "Proprietary-All-Rights-Reserved",
+        "Apache-2.0 AND FSL-1.1-ALv2 AND LicenseRef-GTS-Docs-NonCompeting"
+      ]
     },
     "future_facing_identity_paths": {
       "type": "array",

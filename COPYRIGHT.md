@@ -1,15 +1,19 @@
 # Copyright and Ownership Notice
 
-Copyright © 2026 Kyle Gannon. All Rights Reserved.
+Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-The **GTS AI Research System Template (GTS-AIRST)**, historically distributed as the **AI-Powered Research Starter Kit**, including its original research methodology, documentation, prompts, templates, examples, workflow structures, tools, and other copyrightable material authored by Kyle Gannon, is proprietary intellectual property in current v0.2.0+ distributions unless expressly identified otherwise.
+The **GTS AI Research System Template (GTS-AIRST)**, historically distributed as
+the **AI-Powered Research Starter Kit**, includes original research methodology,
+documentation, prompts, templates, examples, schemas, tooling, and evaluation
+harnesses authored by Kyle Gannon.
 
-Ownership claims are subject to:
-- valid rights previously granted for historical copies;
-- third-party materials and licenses;
-- applicable law, including exceptions and limitations; and
-- any later written assignment or agreement executed by the rights holder.
+In v0.3.0+ distributions, files are licensed according to `REUSE.toml` and
+`LICENSES/` (Apache-2.0 for Tier 1A schemas and core validators; FSL-1.1-ALv2
+and `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B tooling and methodology
+materials), while preserving historical v0.1.0 CC BY 4.0 grants documented in
+`LICENSE_HISTORY.md`.
 
-Repository access, possession of a copy, attribution, payment, discussion, issue participation, or a Git commit does not by itself transfer copyright ownership.
+Ownership claims remain subject to valid prior grants, third-party notices in
+`THIRD_PARTY_NOTICES.md`, applicable law, and any separate written agreement.
 
-See `LICENSE`, `LICENSE_HISTORY.md`, `THIRD_PARTY_NOTICES.md`, and `LEGAL/IP_OWNERSHIP_POLICY.md`.
+See `LICENSE`, `REUSE.toml`, `LICENSE_HISTORY.md`, and `LEGAL/IP_OWNERSHIP_POLICY.md`.
