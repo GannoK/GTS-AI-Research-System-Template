@@ -4,7 +4,7 @@
   "canonical_name": "GTS AI Research System Template",
   "repository": "https://github.com/GannoK/GTS-AI-Research-System-Template",
   "project_type": "ai-research-system-template",
-  "license": "Proprietary-All-Rights-Reserved",
+  "license": "Apache-2.0 AND FSL-1.1-ALv2 AND LicenseRef-GTS-Docs-NonCompeting",
   "creator": "Kyle Gannon (GannoK)",
   "method_selection": "ADOPT -> PROFILE -> EXTEND -> BUILD",
   "rigor_profiles": [
@@ -32,11 +32,11 @@
     }
   },
   "release_state": {
-    "last_declared_version": "0.2.1",
-    "last_declared_release_purpose": "BEGINNER_DOCUMENTATION_AND_ONBOARDING",
-    "next_planned_version": "0.3.0",
-    "development_state": "UNRELEASED_POST_V0_2_1_HARDENING",
-    "new_release_declared": false
+    "last_declared_version": "0.3.0",
+    "last_declared_release_purpose": "HARDENED_PARENT_AND_DUAL_TIER_LICENSE_BASELINE",
+    "next_planned_version": "0.4.0",
+    "development_state": "RELEASED",
+    "new_release_declared": true
   },
   "future_facing_identity_paths": [
     "README.md",

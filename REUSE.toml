@@ -1,0 +1,67 @@
+version = 1
+SPDX-PackageName = "GTS AI Research System Template"
+SPDX-PackageSupplier = "Kyle Gannon <https://github.com/GannoK>"
+SPDX-PackageDownloadLocation = "https://github.com/GannoK/GTS-AI-Research-System-Template"
+
+# Fallback baseline for prose guides, prompts, and markdown templates (Tier 1B Docs)
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
+SPDX-License-Identifier = "LicenseRef-GTS-Docs-NonCompeting"
+
+# Tier 1B Source-Available Build, Release, and Evaluation Tooling
+[[annotations]]
+path = [
+  ".github/**",
+  "tests/**",
+  "HARDENING/**",
+  "tools/build_release_evidence.py",
+  "tools/check_external_references.py",
+  "tools/generate_handoff.py",
+  "tools/generate_qualification_bundle.py",
+  "tools/run_methodology_evals.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
+SPDX-License-Identifier = "FSL-1.1-ALv2"
+
+# Tier 1A Permissive Schemas, Contracts, and Core Validators
+[[annotations]]
+path = [
+  "schemas/**",
+  "07_TEMPLATES/*.json",
+  "evals/methodology/*.json",
+  "INVARIANTS.json",
+  "ASSURANCE.json",
+  "AIRST_METADATA.json",
+  "PACK_METADATA.json",
+  "COMPONENT_REGISTRY.json",
+  "HISTORICAL_PATHS.json",
+  "CITATION.cff",
+  "REUSE.toml",
+  "MANIFEST_SHA256.txt",
+  "requirements-dev.txt",
+  ".gitignore",
+  "tools/airst_validate.py",
+  "tools/assurance_audit.py",
+  "tools/check_parent_compatibility.py",
+  "tools/instantiate_derivative.py",
+  "tools/parent_snapshot.py",
+  "tools/resolve_derivative.py",
+  "tools/schema_validation.py",
+  "tools/security_evidence_bridge.py",
+  "tools/verify_repository.py",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Historical v0.1.0 boundary artifacts (external annotation only; files untouched)
+[[annotations]]
+path = [
+  "RELEASE_NOTES_v0.1.0.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Kyle Gannon"
+SPDX-License-Identifier = "CC-BY-4.0"

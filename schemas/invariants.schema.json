@@ -6,7 +6,8 @@
   "required": [
     "schema_version",
     "template_id",
-    "invariants"
+    "invariants",
+    "crosswalks"
   ],
   "properties": {
     "schema_version": {
@@ -42,6 +43,72 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "crosswalks": {
+      "type": "object",
+      "required": [
+        "epistemic_tags",
+        "assurance_to_rigor_profiles"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "epistemic_tags": {
+          "type": "object",
+          "minProperties": 5,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "starter_pack_tag",
+              "guild_workflow_state",
+              "psi_maturity_equivalent",
+              "requires_raw_artifact_sha256"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "starter_pack_tag": {
+                "type": "string",
+                "minLength": 1
+              },
+              "guild_workflow_state": {
+                "type": "string",
+                "minLength": 1
+              },
+              "psi_maturity_equivalent": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requires_raw_artifact_sha256": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "assurance_to_rigor_profiles": {
+          "type": "object",
+          "minProperties": 3,
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "rigor_profile",
+              "production_or_waiver_allowed"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "rigor_profile": {
+                "type": "string",
+                "enum": [
+                  "EXPLORATORY",
+                  "EVIDENCE-BASED",
+                  "HIGH ASSURANCE"
+                ]
+              },
+              "production_or_waiver_allowed": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
       }
     }
   },

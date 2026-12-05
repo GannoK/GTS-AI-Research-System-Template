@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/GannoK/GTS-AI-Research-System-Template/schemas/security-control-evidence.schema.json",
+  "title": "GTS Security Control Evidence Bridge Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "control_id",
+    "requirement",
+    "assurance_profile",
+    "rigor_profile",
+    "epistemic_tag",
+    "governance_stage",
+    "status",
+    "allowed_statuses",
+    "owner",
+    "approved_by_human",
+    "evidence",
+    "graph_projection",
+    "verification_command",
+    "last_verified_at",
+    "exception_id",
+    "exception_expires_at",
+    "notes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format_version": {
+      "type": "string",
+      "enum": [
+        "1.1"
+      ]
+    },
+    "control_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "requirement": {
+      "type": "string"
+    },
+    "assurance_profile": {
+      "type": "string",
+      "enum": [
+        "STARTER",
+        "PRODUCTION",
+        "HIGH ASSURANCE"
+      ]
+    },
+    "rigor_profile": {
+      "type": "string",
+      "enum": [
+        "EXPLORATORY",
+        "EVIDENCE-BASED",
+        "HIGH ASSURANCE"
+      ]
+    },
+    "epistemic_tag": {
+      "type": "string",
+      "enum": [
+        "[VERIFIED]",
+        "[PRIOR-EVIDENCE]",
+        "[USER-INPUT]",
+        "[INFERENCE]",
+        "[UNKNOWN]"
+      ]
+    },
+    "governance_stage": {
+      "type": "string",
+      "enum": [
+        "PROPOSAL",
+        "RECOMMENDATION",
+        "ACCEPTED"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "PASS",
+        "FAIL",
+        "MANUAL",
+        "N/A",
+        "UNKNOWN",
+        "WAIVED"
+      ]
+    },
+    "allowed_statuses": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PASS",
+          "FAIL",
+          "MANUAL",
+          "N/A",
+          "UNKNOWN",
+          "WAIVED"
+        ]
+      }
+    },
+    "owner": {
+      "type": "string"
+    },
+    "approved_by_human": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "evidence_id",
+          "source_id",
+          "tool_name",
+          "tool_version",
+          "raw_artifact_path",
+          "raw_artifact_sha256",
+          "deterministic_metric",
+          "untrusted_tool_excerpt"
+        ],
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raw_artifact_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "raw_artifact_sha256": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "deterministic_metric": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "check_name",
+              "raw_score",
+              "relation"
+            ],
+            "properties": {
+              "check_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "raw_score": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "SUPPORTS",
+                  "CONTRADICTS",
+                  "QUALIFIES",
+                  "SUPERSEDES",
+                  "DERIVED_FROM",
+                  "UNCERTAIN"
+                ]
+              }
+            }
+          },
+          "untrusted_tool_excerpt": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "graph_projection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "recommendation_id",
+        "decision_id"
+      ],
+      "properties": {
+        "claim_id": {
+          "type": "string"
+        },
+        "recommendation_id": {
+          "type": "string"
+        },
+        "decision_id": {
+          "type": "string"
+        }
+      }
+    },
+    "verification_command": {
+      "type": "string"
+    },
+    "last_verified_at": {
+      "type": "string"
+    },
+    "exception_id": {
+      "type": "string"
+    },
+    "exception_expires_at": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
