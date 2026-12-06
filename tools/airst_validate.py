@@ -11,6 +11,7 @@ from typing import Any
 
 from parent_snapshot import validate_parent_pin
 from schema_validation import check_schema, validate_instance
+from security_evidence_bridge import validate_crosswalks_object, validate_security_evidence_record
 
 ROOT = Path(__file__).resolve().parents[1]
 CLASSIFICATIONS = {
@@ -191,6 +192,7 @@ def validate_invariants() -> tuple[list[str], set[str]]:
             errors.append(f"{ident}: invalid operator_override")
     if not ids:
         errors.append("invariant registry is empty")
+    errors.extend(validate_crosswalks_object(data))
     return errors, ids
 
 
@@ -431,6 +433,8 @@ def run_all() -> dict[str, list[str]]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--derivative-manifest", type=Path)
+    parser.add_argument("--security-evidence", type=Path)
+    parser.add_argument("--evidence-root", type=Path)
     parser.add_argument("--allow-template", action="store_true")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
@@ -439,6 +443,10 @@ def main() -> int:
     if args.derivative_manifest:
         results["DQ-DERIVATIVE-MANIFEST"] = validate_derivative_manifest(
             args.derivative_manifest, allow_template=args.allow_template
+        )
+    if args.security_evidence:
+        results["RO-SECURITY-EVIDENCE-BRIDGE"] = validate_security_evidence_record(
+            args.security_evidence, root=ROOT, evidence_root=args.evidence_root
         )
 
     failed = {key: value for key, value in results.items() if value}

@@ -259,15 +259,7 @@ A useful operating principle for AI-assisted research is:
 
 This version adds plain-language AI explanations, clearer getting-started guidance, and a complete worked research example. The research workflow, template fields, rigor profiles, and decision boundaries remain unchanged. See the [v0.2.1 release notes](RELEASE_NOTES_v0.2.1.md) and [changelog](CHANGELOG.md).
 
-**Development state:** v0.2.1 remains the last declared release. This checkout adds **unreleased post-v0.2.1 hardening**, with **v0.3.0 planned next**. No v0.3.0 release has been declared or published. For unreleased work, record the exact commit as well as the release base. See [canonical metadata](AIRST_METADATA.json), [hardening and integration changes](CHANGELOG.md), and the [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
-
-The proprietary licensing baseline established in v0.2.0 continues to apply. See [LICENSE_HISTORY.md](LICENSE_HISTORY.md).
-
-The [v0.1.0 GitHub Release](https://github.com/GannoK/GTS-AI-Research-System-Template/releases/tag/v0.1.0) contains historical public-preview archives. Those archives do not contain the current v0.2.1 version.
-
-Authorized users should follow [INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) and use the repository revision or package covered by their authorization.
-
-A deeper standards-reconciliation pass remains planned before a 1.0 release, particularly for domain-specific formal research and high-assurance use.
+**Development state:** v0.3.0 is declared (`RELEASED`) as the hardened parent baseline with dual-tier licensing (`Apache-2.0` Tier 1A schemas/validators and `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` Tier 1B tooling and methodology materials; see `REUSE.toml` and `LICENSE`). For unreleased commits beyond a tagged release, record the exact commit SHA as well as the release base. See [canonical metadata](AIRST_METADATA.json), [hardening and integration changes](CHANGELOG.md), and the [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
 
 ## I want you to break this
 
@@ -285,9 +277,9 @@ Concrete criticism is more useful than praise. If possible, identify the failure
 
 ## License
 
-Copyright © 2026 Kyle Gannon. All Rights Reserved.
+Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-Current v0.2.0+ distributions are proprietary. No public license is granted except as expressly stated in a separate written authorization or agreement and subject to rights necessarily arising under applicable law or hosting-platform terms.
+Current v0.3.0+ distributions use dual-tier licensing configured in `REUSE.toml` and `LICENSE`: `Apache-2.0` for Tier 1A schemas and core validators, and `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B build/eval tooling and methodology materials.
 
 Historical v0.1.0 copies distributed under CC BY 4.0 remain governed by that historical grant. See `LICENSE_HISTORY.md`.
 
