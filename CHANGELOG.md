@@ -1,14 +1,19 @@
 # Changelog
 
-## Unreleased — planned v0.3.0 GTS-AIRST hardening
+## v0.4.0 — CI/CD Hardening, CodeQL SAST, Governance Baseline, and License Reconciliation
 
-- Added canonical identity and lineage metadata, invariant and component registries, and historical-file protection.
-- Added parent/derivative contracts, mutation manifests, compatibility tooling, and explicit qualification controls for domain adaptations.
-- Separated repository integrity, methodology validation, research-output qualification, and derivative qualification.
-- Added methodology evaluation fixtures, qualification-candidate bundles, and handoff helpers. Fixture checks and human review remain distinct.
-- Reconciled PR #9 with v0.2.1, preserving the approved beginner README, setup path, glossary, worked example, release notes, and historical licensing records.
-- Added maintainer dependency setup and a separate path for derivative creators. Qualified derivatives require a released, exactly pinned parent; unspecified domain placeholders remain unresolved draft work.
-- v0.2.1 remains the last declared release. v0.3.0 is a planned next version, not a declared or published release. See the [repair and integration record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
+- Hardened GitHub Actions CI/CD with `verify-windows` (`.gitattributes` LF normalization), cache-isolated `lint-and-typecheck` (`ruff` + `mypy`), `workflow-security` (hash-locked `zizmor --offline --strict-collection .` + `actionlint`), `reuse-compliance`, and `.github/workflows/codeql.yml` (`python` + `actions` matrix).
+- Scoped release attestation write permissions to job level in `.github/workflows/release-evidence.yml`, attested both the release archive and `airst-qualification-bundle.json`, added `pip` + 7-day cooldowns in `.github/dependabot.yml`, and superseded Dependabot PR #27 (`github/codeql-action/*` pinned to `v4.39.7`).
+- Enforced strict `evidence_root` path containment (`CWE-22`) and UTC ISO-date checks in `tools/security_evidence_bridge.py`, blocked `permissions: write-all` in `tools/assurance_audit.py`, resolved `mypy`/`ruff` findings, closed root object contracts across `schemas/*.schema.json`, and added negative regression tests in `tests/test_ci_security_hardening.py`.
+- Added `NOTICE`, `security/security_profile.yaml` (`gts.security.boundaries/v1.1`, Profiles A + B), `security/SECURITY_BOUNDARIES.md` (`SEC-BOUND-0010` Blast Radius Matrix), and `RELEASE_NOTES_v0.4.0.md`.
+- Reconciled `LICENSE`, `NOTICE`, `PACK_METADATA.json`, `COPYRIGHT.md`, `ATTRIBUTION.md`, `CONTRIBUTING.md`, `LEGAL/README.md`, `THIRD_PARTY_NOTICES.md`, `DERIVATIVE_CONTRACT.md`, `INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md`, `OPEN_THIS_FIRST.md`, and `README.md` with `ADR-IP-0001` tiered licensing and REUSE 3.3 while preserving all `HISTORICAL_PATHS.json` locks.
+
+## v0.3.0 — Hardened Parent Baseline and Dual-Tier Licensing
+
+- Transitioned active licensing from the v0.2.x proprietary baseline to tiered REUSE 3.3 licensing (`Apache-2.0` Tier 1A schemas/validators; `FSL-1.1-ALv2` and `LicenseRef-GTS-Docs-NonCompeting` Tier 1B tooling and methodology materials).
+- Added canonical identity and lineage metadata, invariant and component registries, security-control evidence bridge (`tools/security_evidence_bridge.py`, `schemas/security-control-evidence.schema.json`), and historical-file protection.
+- Added parent/derivative contracts, mutation manifests, compatibility tooling, methodology evaluation fixtures, qualification-candidate bundles, and handoff helpers.
+- Reconciled PR #9 with v0.2.1, preserving the beginner README, setup path, glossary, worked example, release notes, and historical licensing records. See the [repair and integration record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
 
 ## v0.2.1 — Beginner Documentation and Onboarding
 

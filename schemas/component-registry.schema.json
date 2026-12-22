@@ -144,7 +144,10 @@
       },
       "uniqueItems": true,
       "minItems": 5
+    },
+    "$schema": {
+      "type": "string"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

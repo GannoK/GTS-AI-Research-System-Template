@@ -9,7 +9,7 @@ import json
 import os
 import subprocess
 import tarfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +17,7 @@ PROJECT_SLUG = "gts-ai-research-system-template"
 
 
 def git(*args: str) -> str:
-    return subprocess.check_output(
-        ["git", *args], cwd=ROOT, text=True, stderr=subprocess.PIPE
-    ).strip()
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True, stderr=subprocess.PIPE).strip()
 
 
 def declared_release_identity() -> tuple[str, str]:
@@ -109,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         "repository": os.environ.get("GITHUB_REPOSITORY", ""),
         "commit": commit,
         "tag": tag,
-        "generated_at": datetime.now(timezone.utc).isoformat(),
+        "generated_at": datetime.now(UTC).isoformat(),
         "artifact": archive.name,
         "sha256": digest,
         "assurance_profile": json.loads((ROOT / "ASSURANCE.json").read_text(encoding="utf-8")).get("assurance_profile"),

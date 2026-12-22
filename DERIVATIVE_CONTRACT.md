@@ -8,7 +8,7 @@ Every qualified derivative must record the parent template ID, release version, 
 
 The tools verify those records against the parent actually checked out. Its canonical metadata must identify a released state: `release_state.development_state` is `RELEASED`, `new_release_declared` is `true`, and `last_declared_version` matches the pinned version. The existing `refs/tags/v<VERSION>` reference must resolve to the pinned commit and that checkout's `HEAD`; the repository contents and recorded hashes must agree. Writing a release label into a manifest does not create or verify that release.
 
-The current post-v0.2.1 hardening checkout is unreleased. Its planned next version, v0.3.0, is not a valid released-parent pin. An actual release and the applicable qualification review must occur before it can support a qualified derivative.
+Always pin derivatives to an actual tagged, released parent commit (for example, `v0.4.0` once tagged and published on GitHub) whose `AIRST_METADATA.json` declares `RELEASED`, `new_release_declared: true`, and matching tag/commit/manifest hashes. Unreleased commits ahead of a tag are not valid released-parent pins.
 
 A matching version, tag, commit, and hash establish technical pin consistency. They do not by themselves establish methodological validity, domain suitability, or a qualification decision.
 

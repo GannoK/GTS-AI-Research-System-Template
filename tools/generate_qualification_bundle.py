@@ -6,8 +6,9 @@ import hashlib
 import json
 import subprocess
 import sys
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "tools") not in sys.path:
@@ -17,9 +18,7 @@ from run_methodology_evals import load_cases, read_json, require_valid, run_eval
 BUNDLE_SCHEMA = ROOT / "schemas" / "qualification-bundle.schema.json"
 STATES = {"PASS", "FAIL", "MANUAL", "N/A", "UNKNOWN", "WAIVED"}
 EXPECTED_COMMANDS = {"RI-REPOSITORY", "RI-AIRST-VALIDATION", "MV-EVAL-HARNESS", "RI-UNIT-TESTS"}
-REPOSITORY_CHECKS = {
-    "RI-MANIFEST-INTEGRITY", "RI-LOCAL-LINK-INTEGRITY", "RI-WORKFLOW-PINS", "RI-LEAST-PRIVILEGE"
-}
+REPOSITORY_CHECKS = {"RI-MANIFEST-INTEGRITY", "RI-LOCAL-LINK-INTEGRITY", "RI-WORKFLOW-PINS", "RI-LEAST-PRIVILEGE"}
 AC_LINKS = {
     "AC-01": ["RI-IDENTITY", "RI-SCHEMAS"],
     "AC-02": ["RI-HISTORICAL-NO-TOUCH"],
@@ -29,7 +28,22 @@ AC_LINKS = {
     "AC-06": ["DQ-DERIVATIVE-MUTATION", "RI-UNIT-TESTS"],
     "AC-07": ["RI-SCHEMAS"],
     "AC-08": ["MV-EVAL-HARNESS"],
-    "AC-09": ["MV-PROVENANCE", "MV-TRACEABILITY", "MV-CONTRADICTION", "MV-UNCERTAINTY", "MV-FALSIFICATION", "MV-SOURCE-AUTHORITY", "MV-FRESHNESS-RETRACTION", "MV-SOURCE-DEPENDENCE", "MV-CAUSAL-OVERREACH", "MV-PROMPT-INJECTION", "MV-SCOPE-EXPANSION", "MV-AUTHORITY-ESCALATION", "MV-TOOL-FAILURE", "DQ-DERIVATIVE-MUTATION"],
+    "AC-09": [
+        "MV-PROVENANCE",
+        "MV-TRACEABILITY",
+        "MV-CONTRADICTION",
+        "MV-UNCERTAINTY",
+        "MV-FALSIFICATION",
+        "MV-SOURCE-AUTHORITY",
+        "MV-FRESHNESS-RETRACTION",
+        "MV-SOURCE-DEPENDENCE",
+        "MV-CAUSAL-OVERREACH",
+        "MV-PROMPT-INJECTION",
+        "MV-SCOPE-EXPANSION",
+        "MV-AUTHORITY-ESCALATION",
+        "MV-TOOL-FAILURE",
+        "DQ-DERIVATIVE-MUTATION",
+    ],
     "AC-10": ["RI-SCHEMAS", "RI-WORKFLOW-PINS", "RI-LEAST-PRIVILEGE", "RI-SECRET-EXPOSURE"],
     "AC-11": ["RI-UNIT-TESTS"],
     "AC-12": ["RI-IDENTITY"],
@@ -41,13 +55,24 @@ AC_LINKS = {
 
 def run(control_id: str, command: list[str]) -> dict:
     try:
-        proc = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
-        return {"control_id": control_id, "status": "PASS" if proc.returncode == 0 else "FAIL",
-                "command": command, "returncode": proc.returncode,
-                "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
+        proc = subprocess.run(command, cwd=ROOT, text=True, capture_output=True, check=False)
+        return {
+            "control_id": control_id,
+            "status": "PASS" if proc.returncode == 0 else "FAIL",
+            "command": command,
+            "returncode": proc.returncode,
+            "stdout": proc.stdout.strip(),
+            "stderr": proc.stderr.strip(),
+        }
     except OSError as exc:
-        return {"control_id": control_id, "status": "FAIL", "command": command,
-                "returncode": None, "stdout": "", "stderr": str(exc)}
+        return {
+            "control_id": control_id,
+            "status": "FAIL",
+            "command": command,
+            "returncode": None,
+            "stdout": "",
+            "stderr": str(exc),
+        }
 
 
 def git(*args: str) -> str | None:
@@ -84,14 +109,16 @@ def readiness(controls: list[dict], acceptance: list[dict], release: dict) -> di
     return {
         "parent_qualification_state": parent,
         "derivative_readiness_state": blocked or "CONTRACT_READY_PARENT_RELEASE_PIN_PENDING",
-        "release_readiness_state": blocked or (
-            "NOT_READY_NEW_RELEASE_UNDECLARED" if not release["new_release_declared"]
+        "release_readiness_state": blocked
+        or (
+            "NOT_READY_NEW_RELEASE_UNDECLARED"
+            if not release["new_release_declared"]
             else "REVIEW_REQUIRED_PUBLICATION_AUTHORITY_NOT_ESTABLISHED"
         ),
     }
 
 
-def index_rows(rows: list[dict], key: str = "control_id") -> dict[str, dict]:
+def index_rows(rows: Any, key: str = "control_id") -> dict[str, dict[str, Any]]:
     indexed = {}
     if not isinstance(rows, list):
         raise ValueError("control results must be an array")
@@ -152,7 +179,11 @@ def validate_result_links(bundle: dict, controls: dict[str, dict], control_map: 
             for child_id, child in children.items():
                 if child["status"] == "FAIL":
                     raise ValueError(f"{cid} reports PASS but contains failed result {child_id}")
-                if child_id in controls and child_id not in mappings and controls[child_id]["status"] != child["status"]:
+                if (
+                    child_id in controls
+                    and child_id not in mappings
+                    and controls[child_id]["status"] != child["status"]
+                ):
                     raise ValueError(f"{child_id} disagrees with its retained validator result")
         elif cid == "MV-EVAL-HARNESS":
             children = eval_rows(json.loads(command["stdout"]), "HARNESS_SELF_TEST")
@@ -164,11 +195,14 @@ def validate_result_links(bundle: dict, controls: dict[str, dict], control_map: 
             raise ValueError(f"{cid} disagrees with the repository verification gate")
 
 
-def validate_bundle(bundle: dict, assurance: dict | None = None, acceptance: dict | None = None,
-                    control_map: dict | None = None) -> None:
+def validate_bundle(
+    bundle: dict, assurance: dict | None = None, acceptance: dict | None = None, control_map: dict | None = None
+) -> None:
     require_valid(bundle, BUNDLE_SCHEMA)
     assurance = assurance if assurance is not None else read_json(ROOT / "ASSURANCE.json")
-    acceptance = acceptance if acceptance is not None else read_json(ROOT / "HARDENING/AIRST-HARDENING-001-ACCEPTANCE.json")
+    acceptance = (
+        acceptance if acceptance is not None else read_json(ROOT / "HARDENING/AIRST-HARDENING-001-ACCEPTANCE.json")
+    )
     controls = index_rows(bundle["controls"])
     required = set(assurance["required_checks"]) | {item["control_id"] for item in assurance["manual_controls"]}
     missing = required - controls.keys()
@@ -194,9 +228,17 @@ def artifact_evidence(relative: str) -> str | None:
     return None
 
 
-def build_bundle(*, commands: list[dict], methodology: dict, assurance: dict, control_map: dict,
-                 acceptance: dict, metadata: dict, implementation_commit: str | None,
-                 repository_state: dict) -> dict:
+def build_bundle(
+    *,
+    commands: list[dict],
+    methodology: dict,
+    assurance: dict,
+    control_map: dict,
+    acceptance: dict,
+    metadata: dict,
+    implementation_commit: str | None,
+    repository_state: dict,
+) -> dict:
     required = assurance["required_checks"]
     if not required or len(set(required)) != len(required):
         raise ValueError("required controls must be nonempty and unique")
@@ -241,18 +283,40 @@ def build_bundle(*, commands: list[dict], methodology: dict, assurance: dict, co
             continue
         if cid in validator_rows:
             item = validator_rows[cid]
-            controls.append(row(cid, item["status"], [f"command_results:RI-AIRST-VALIDATION#{cid}"] + item["evidence"],
-                                ["Specific validator result; scope is the implemented mechanical check."]))
+            controls.append(
+                row(
+                    cid,
+                    item["status"],
+                    [f"command_results:RI-AIRST-VALIDATION#{cid}"] + item["evidence"],
+                    ["Specific validator result; scope is the implemented mechanical check."],
+                )
+            )
         elif cid in REPOSITORY_CHECKS:
             passed = command_index["RI-REPOSITORY"]["status"] == "PASS"
-            controls.append(row(cid, "PASS" if passed else "UNKNOWN", ["command_results:RI-REPOSITORY"],
-                                ["Covered by the repository verification gate." if passed else "The aggregate gate failed; no separate successful result is asserted."]))
+            controls.append(
+                row(
+                    cid,
+                    "PASS" if passed else "UNKNOWN",
+                    ["command_results:RI-REPOSITORY"],
+                    [
+                        "Covered by the repository verification gate."
+                        if passed
+                        else "The aggregate gate failed; no separate successful result is asserted."
+                    ],
+                )
+            )
         elif cid in mappings:
             members = [actual[i] for i in mappings[cid]]
-            controls.append(row(cid, aggregate_status(members),
-                                [f"methodology_results:{i}" for i in mappings[cid]] + [v for item in members for v in item["evidence"]],
-                                [f"Mapped system-result evaluations: {', '.join(mappings[cid])}. Self-test results are excluded."] +
-                                [f"{item['eval_id']}={item['status']}" for item in members]))
+            controls.append(
+                row(
+                    cid,
+                    aggregate_status(members),
+                    [f"methodology_results:{i}" for i in mappings[cid]]
+                    + [v for item in members for v in item["evidence"]],
+                    [f"Mapped system-result evaluations: {', '.join(mappings[cid])}. Self-test results are excluded."]
+                    + [f"{item['eval_id']}={item['status']}" for item in members],
+                )
+            )
         else:
             controls.append(row(cid, "UNKNOWN", [], ["No result provider is mapped to this required control."]))
     for item in assurance["manual_controls"]:
@@ -266,20 +330,43 @@ def build_bundle(*, commands: list[dict], methodology: dict, assurance: dict, co
         linked_rows = [by_id[cid] for cid in links if cid in by_id]
         found = [artifact_evidence(rel) for rel in item["evidence"]]
         combined = aggregate_status(linked_rows)
-        status = "FAIL" if combined == "FAIL" else (
-            "UNKNOWN" if combined == "UNKNOWN" or len(linked_rows) != len(links) or any(v is None for v in found) else "MANUAL"
+        status = (
+            "FAIL"
+            if combined == "FAIL"
+            else (
+                "UNKNOWN"
+                if combined == "UNKNOWN" or len(linked_rows) != len(links) or any(v is None for v in found)
+                else "MANUAL"
+            )
         )
-        accepted.append(row(item["id"], status,
-                            [f"HARDENING/AIRST-HARDENING-001-ACCEPTANCE.json#{item['id']}"] + [v for v in found if v] + [f"controls:{cid}" for cid in links],
-                            [item["requirement"], "Artifacts and automated checks are review inputs; full acceptance requires an explicit evidence-grounded review."]))
+        accepted.append(
+            row(
+                item["id"],
+                status,
+                [f"HARDENING/AIRST-HARDENING-001-ACCEPTANCE.json#{item['id']}"]
+                + [v for v in found if v]
+                + [f"controls:{cid}" for cid in links],
+                [
+                    item["requirement"],
+                    "Artifacts and automated checks are review inputs; full acceptance requires an explicit evidence-grounded review.",
+                ],
+            )
+        )
     release = dict(metadata["release_state"])
     bundle = {
-        "bundle_id": "AIRST-HARDENING-001-QUALIFICATION-BUNDLE", "format_version": "1.0",
-        "generated_at": datetime.now(timezone.utc).isoformat(), "repository": metadata["repository"],
-        "implementation_commit": implementation_commit, "repository_state": repository_state,
-        "base_control_commit": acceptance["control_base_commit"], "release_state": release,
-        **readiness(controls, accepted, release), "controls": controls, "acceptance_controls": accepted,
-        "methodology_results": methodology, "command_results": list(command_index.values()),
+        "bundle_id": "AIRST-HARDENING-001-QUALIFICATION-BUNDLE",
+        "format_version": "1.0",
+        "generated_at": datetime.now(UTC).isoformat(),
+        "repository": metadata["repository"],
+        "implementation_commit": implementation_commit,
+        "repository_state": repository_state,
+        "base_control_commit": acceptance["control_base_commit"],
+        "release_state": release,
+        **readiness(controls, accepted, release),
+        "controls": controls,
+        "acceptance_controls": accepted,
+        "methodology_results": methodology,
+        "command_results": list(command_index.values()),
         "known_limitations": [
             "No complete autonomous research runtime is implemented or qualified.",
             "Self-tests establish evaluator behavior on bundled fixtures only.",
@@ -292,10 +379,15 @@ def build_bundle(*, commands: list[dict], methodology: dict, assurance: dict, co
             f"Next planned version: {release.get('next_planned_version', 'not assigned')}; new release declared: {release['new_release_declared']}.",
             "The historical proprietary licensing boundary remains unchanged.",
         ],
-        "security_findings": [f"{cid}={by_id[cid]['status']}; inspect the associated evidence and check scope."
-                              for cid in ["RI-WORKFLOW-PINS", "RI-LEAST-PRIVILEGE", "RI-SECRET-EXPOSURE"] if cid in by_id],
+        "security_findings": [
+            f"{cid}={by_id[cid]['status']}; inspect the associated evidence and check scope."
+            for cid in ["RI-WORKFLOW-PINS", "RI-LEAST-PRIVILEGE", "RI-SECRET-EXPOSURE"]
+            if cid in by_id
+        ],
         "migration_evidence": ["controls:RI-IDENTITY", "controls:RI-HISTORICAL-NO-TOUCH"],
-        "rollback_recovery": ["Retain reviewed commits and evidence; any subsequent rollback needs its own explicit disposition."],
+        "rollback_recovery": [
+            "Retain reviewed commits and evidence; any subsequent rollback needs its own explicit disposition."
+        ],
         "proposed_next_action": "Review unresolved control evidence and acceptance criteria; release publication remains a separate decision.",
     }
     validate_bundle(bundle, assurance, acceptance, control_map)
@@ -305,7 +397,9 @@ def build_bundle(*, commands: list[dict], methodology: dict, assurance: dict, co
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", type=Path, default=Path("dist/airst-qualification-bundle.json"))
-    parser.add_argument("--results-dir", type=Path, help="Traceable actual-system AR-xxx.json records; absent records remain UNKNOWN.")
+    parser.add_argument(
+        "--results-dir", type=Path, help="Traceable actual-system AR-xxx.json records; absent records remain UNKNOWN."
+    )
     args = parser.parse_args(argv)
     try:
         assurance = read_json(ROOT / "ASSURANCE.json")
@@ -323,18 +417,34 @@ def main(argv: list[str] | None = None) -> int:
         ]
         status = git("status", "--porcelain")
         manifest = ROOT / "MANIFEST_SHA256.txt"
-        bundle = build_bundle(commands=commands, methodology=methodology, assurance=assurance,
-                              control_map=control_map, acceptance=acceptance, metadata=metadata,
-                              implementation_commit=git("rev-parse", "HEAD"),
-                              repository_state={"dirty": None if status is None else bool(status),
-                                                "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None})
+        bundle = build_bundle(
+            commands=commands,
+            methodology=methodology,
+            assurance=assurance,
+            control_map=control_map,
+            acceptance=acceptance,
+            metadata=metadata,
+            implementation_commit=git("rev-parse", "HEAD"),
+            repository_state={
+                "dirty": None if status is None else bool(status),
+                "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest() if manifest.is_file() else None,
+            },
+        )
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(bundle, indent=2) + "\n", encoding="utf-8")
     except (OSError, KeyError, TypeError, ValueError) as exc:
         print(f"QUALIFICATION_BUNDLE=FAIL: {exc}", file=sys.stderr)
         return 2
-    print(json.dumps({key: bundle[key] for key in ["parent_qualification_state", "derivative_readiness_state", "release_readiness_state"]}
-                     | {"output": str(args.output)}, indent=2))
+    print(
+        json.dumps(
+            {
+                key: bundle[key]
+                for key in ["parent_qualification_state", "derivative_readiness_state", "release_readiness_state"]
+            }
+            | {"output": str(args.output)},
+            indent=2,
+        )
+    )
     return 1 if any(item["status"] == "FAIL" for item in bundle["controls"] + bundle["acceptance_controls"]) else 0
 
 

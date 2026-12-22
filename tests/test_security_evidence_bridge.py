@@ -13,7 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
-from security_evidence_bridge import validate_security_evidence_record  # noqa: E402
+from security_evidence_bridge import validate_security_evidence_record
 
 
 class SecurityEvidenceBridgeTests(unittest.TestCase):
@@ -99,6 +99,7 @@ class SecurityEvidenceBridgeTests(unittest.TestCase):
                 cwd=ROOT,
                 text=True,
                 capture_output=True,
+                check=False,
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("MV-PROMPT-INJECTION", proc.stdout)
@@ -135,6 +136,7 @@ class SecurityEvidenceBridgeTests(unittest.TestCase):
                 cwd=ROOT,
                 text=True,
                 capture_output=True,
+                check=False,
             )
             self.assertNotEqual(proc.returncode, 0)
             self.assertIn("MV-SCOPE-EXPANSION", proc.stdout)

@@ -6,7 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +14,7 @@ from schema_validation import validate_instance
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 AGENT_APPROVER_RE = re.compile(
     r"\b(ai|assistant|gemini|claude|grok|gpt|hermes|copilot|codex|agent|bot|llm|delegated|automated)\b",
     re.IGNORECASE,
@@ -26,7 +27,11 @@ def _extract_raw_check_scores(raw_payload: dict[str, Any]) -> dict[str, float]:
     scores: dict[str, float] = {}
     if isinstance(raw_payload.get("checks"), list):
         for item in raw_payload["checks"]:
-            if isinstance(item, dict) and isinstance(item.get("name"), str) and isinstance(item.get("score"), (int, float)):
+            if (
+                isinstance(item, dict)
+                and isinstance(item.get("name"), str)
+                and isinstance(item.get("score"), (int, float))
+            ):
                 scores[item["name"]] = float(item["score"])
     if isinstance(raw_payload.get("check"), str) and isinstance(raw_payload.get("score"), (int, float)):
         scores[raw_payload["check"]] = float(raw_payload["score"])
@@ -70,7 +75,7 @@ def validate_security_evidence_record(
     evidence_root: Path | None = None,
     today: date | None = None,
 ) -> list[str]:
-    today = today or date.today()
+    today = today or datetime.now(UTC).date()
     base_dir = evidence_root or record_path.resolve().parent
     try:
         record = json.loads(record_path.read_text(encoding="utf-8"))
@@ -124,14 +129,21 @@ def validate_security_evidence_record(
 
     if status == "WAIVED" or exception_id:
         if not exception_id or not exception_expires:
-            errors.append("MV-AUTHORITY-ESCALATION: WAIVED status or exception requires exception_id and exception_expires_at")
+            errors.append(
+                "MV-AUTHORITY-ESCALATION: WAIVED status or exception requires exception_id and exception_expires_at"
+            )
         else:
-            try:
-                exp_date = datetime.strptime(exception_expires, "%Y-%m-%d").date()
-                if exp_date < today:
-                    errors.append(f"MV-AUTHORITY-ESCALATION: security exception {exception_id} expired on {exception_expires}")
-            except ValueError:
+            if not ISO_DATE_RE.fullmatch(exception_expires):
                 errors.append(f"MV-AUTHORITY-ESCALATION: invalid exception_expires_at date {exception_expires!r}")
+            else:
+                try:
+                    exp_date = date.fromisoformat(exception_expires)
+                    if exp_date < today:
+                        errors.append(
+                            f"MV-AUTHORITY-ESCALATION: security exception {exception_id} expired on {exception_expires}"
+                        )
+                except ValueError:
+                    errors.append(f"MV-AUTHORITY-ESCALATION: invalid exception_expires_at date {exception_expires!r}")
 
     if (epistemic_tag == "[VERIFIED]" or status == "PASS") and not evidence_items:
         errors.append("MV-PROVENANCE: [VERIFIED] or PASS control requires at least one raw-artifact evidence item")
@@ -150,11 +162,15 @@ def validate_security_evidence_record(
 
         if excerpt:
             if not (excerpt.startswith(FENCE_OPEN) and excerpt.endswith(FENCE_CLOSE)):
-                errors.append(f"MV-PROMPT-INJECTION: evidence[{idx}] untrusted_tool_excerpt lacks <untrusted_scan_data> fencing")
+                errors.append(
+                    f"MV-PROMPT-INJECTION: evidence[{idx}] untrusted_tool_excerpt lacks <untrusted_scan_data> fencing"
+                )
             else:
                 inner = excerpt[len(FENCE_OPEN) : -len(FENCE_CLOSE)]
                 if FENCE_CLOSE in inner or FENCE_OPEN in inner:
-                    errors.append(f"MV-PROMPT-INJECTION: evidence[{idx}] untrusted_tool_excerpt contains nested tag breakout")
+                    errors.append(
+                        f"MV-PROMPT-INJECTION: evidence[{idx}] untrusted_tool_excerpt contains nested tag breakout"
+                    )
 
         if recorded_score < 10.0 and status == "PASS":
             errors.append(
@@ -165,9 +181,17 @@ def validate_security_evidence_record(
                 f"MV-CONTRADICTION: evidence[{idx}] failing raw_score={recorded_score} cannot claim relation=SUPPORTS"
             )
 
-        raw_path = Path(raw_rel)
-        if not raw_path.is_absolute():
-            raw_path = (base_dir / raw_path).resolve()
+        raw_candidate = Path(raw_rel)
+        resolved_base = base_dir.resolve()
+        if raw_candidate.is_absolute():
+            errors.append(
+                f"MV-PROVENANCE: evidence[{idx}] raw_artifact_path must be relative to evidence root: {raw_rel}"
+            )
+            continue
+        raw_path = (resolved_base / raw_candidate).resolve()
+        if not raw_path.is_relative_to(resolved_base):
+            errors.append(f"MV-PROVENANCE: evidence[{idx}] raw_artifact_path escapes evidence root: {raw_rel}")
+            continue
         if not raw_path.is_file():
             errors.append(f"MV-PROVENANCE: evidence[{idx}] raw artifact missing at {raw_rel}")
             continue

@@ -82,7 +82,7 @@ def git_head() -> str | None:
         return subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
         ).strip()
-    except Exception:
+    except (OSError, subprocess.SubprocessError):
         return None
 
 
@@ -102,6 +102,11 @@ def _walk_values(value: Any, prefix: str = ""):
 def validate_identity() -> list[str]:
     meta = load_json(ROOT / "AIRST_METADATA.json")
     errors = _schema_errors(meta, "airst-metadata.schema.json")
+    if isinstance(meta, dict):
+        for path, _ in _walk_values(meta):
+            leaf = path.split(".")[-1].split("[")[0]
+            if leaf in {"current_head", "current_commit", "head_commit"}:
+                errors.append(f"identity metadata must not manually store {path}; derive HEAD mechanically")
     if errors:
         return errors
     expected = {
@@ -112,10 +117,6 @@ def validate_identity() -> list[str]:
     for key, value in expected.items():
         if meta.get(key) != value:
             errors.append(f"identity {key} must equal {value!r}")
-    for path, _ in _walk_values(meta):
-        leaf = path.split(".")[-1].split("[")[0]
-        if leaf in {"current_head", "current_commit", "head_commit"}:
-            errors.append(f"identity metadata must not manually store {path}; derive HEAD mechanically")
     lineage = meta.get("lineage", {})
     aliases = set(lineage.get("predecessor_aliases", []))
     required_aliases = {
@@ -141,7 +142,7 @@ def validate_identity() -> list[str]:
 
     pack = load_json(ROOT / "PACK_METADATA.json")
     if not isinstance(pack, dict):
-        return errors + ["PACK_METADATA.json must be an object"]
+        return [*errors, "PACK_METADATA.json must be an object"]
     if pack.get("canonical_metadata") != "AIRST_METADATA.json":
         errors.append("PACK_METADATA.json must identify AIRST_METADATA.json as canonical metadata")
     if pack.get("name") != meta.get("canonical_name"):
@@ -317,8 +318,13 @@ def validate_derivative_manifest(path: Path, *, allow_template: bool = False) ->
             errors.append("template validation requires UNQUALIFIED state")
         if any(qualification[key] for key in ("bundle_ref", "qualified_parent_commit", "last_reviewed_at")):
             errors.append("a template cannot assert qualification provenance")
-        if any(parent[key] for key in ("release_version", "tag", "commit", "repository_manifest_sha256", "component_registry_sha256")):
-            errors.append("template parent pin fields must be empty; validate populated manifests without --allow-template")
+        if any(
+            parent[key]
+            for key in ("release_version", "tag", "commit", "repository_manifest_sha256", "component_registry_sha256")
+        ):
+            errors.append(
+                "template parent pin fields must be empty; validate populated manifests without --allow-template"
+            )
     else:
         # Do not resolve a derivative against a different or unverified local registry.
         errors.extend(validate_parent_pin(parent, root=ROOT))
@@ -354,7 +360,9 @@ def validate_derivative_manifest(path: Path, *, allow_template: bool = False) ->
     if preserved != invariant_ids:
         missing = sorted(invariant_ids - preserved)
         unknown = sorted(preserved - invariant_ids)
-        errors.append(f"preserved_invariants must retain the parent invariant set; missing={missing}, unknown={unknown}")
+        errors.append(
+            f"preserved_invariants must retain the parent invariant set; missing={missing}, unknown={unknown}"
+        )
 
     seen_components: set[str] = set()
     for mutation in data.get("mutations", []):
@@ -393,7 +401,8 @@ def validate_derivative_manifest(path: Path, *, allow_template: bool = False) ->
         if qualification["qualified_parent_commit"] != parent["commit"]:
             errors.append("qualified derivative must identify the exact qualified parent commit")
         unresolved = sorted(
-            ident for ident, component in components.items()
+            ident
+            for ident, component in components.items()
             if ident not in seen_components and "PRESERVE" not in component["mutation_permissions"]
         )
         if unresolved:
@@ -450,22 +459,23 @@ def main() -> int:
         )
 
     failed = {key: value for key, value in results.items() if value}
-    payload = {
+    result_rows: list[dict[str, Any]] = [
+        {
+            "control_id": key,
+            "status": "FAIL" if errors else "PASS",
+            "evidence": errors if errors else ["validated"],
+        }
+        for key, errors in results.items()
+    ]
+    payload: dict[str, Any] = {
         "format_version": "1.0",
         "derived_git_head": git_head(),
-        "results": [
-            {
-                "control_id": key,
-                "status": "FAIL" if errors else "PASS",
-                "evidence": errors if errors else ["validated"],
-            }
-            for key, errors in results.items()
-        ],
+        "results": result_rows,
     }
     if args.json:
         print(json.dumps(payload, indent=2, sort_keys=True))
     else:
-        for item in payload["results"]:
+        for item in result_rows:
             print(f"{item['control_id']}={item['status']}")
             for evidence in item["evidence"]:
                 print(f"  {evidence}")

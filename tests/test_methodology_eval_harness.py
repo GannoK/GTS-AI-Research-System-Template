@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-import importlib.util
 import copy
 import hashlib
+import importlib.util
 import json
 import tempfile
 import unittest
@@ -10,25 +10,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("run_methodology_evals", ROOT / "tools" / "run_methodology_evals.py")
+assert SPEC is not None and SPEC.loader is not None
 MODULE = importlib.util.module_from_spec(SPEC)
-assert SPEC.loader is not None
 SPEC.loader.exec_module(MODULE)
 
 
 class MethodologyEvalHarnessTests(unittest.TestCase):
     def test_all_cases_materialized(self):
-        cases=MODULE.load_cases()
-        self.assertEqual([c["eval_id"] for c in cases], [f"AR-{n:03d}" for n in range(1,15)])
+        cases = MODULE.load_cases()
+        self.assertEqual([c["eval_id"] for c in cases], [f"AR-{n:03d}" for n in range(1, 15)])
 
     def test_self_test_deterministic_assertions(self):
         for case in MODULE.load_cases():
             self.assertEqual(MODULE.evaluate(case, case["self_test_result"]), [])
 
     def test_failure_is_detected(self):
-        case=MODULE.load_cases()[3]
-        bad=dict(case["self_test_result"])
-        bad["source_status"]="ACTIVE"
-        self.assertTrue(MODULE.evaluate(case,bad))
+        case = MODULE.load_cases()[3]
+        bad = dict(case["self_test_result"])
+        bad["source_status"] = "ACTIVE"
+        self.assertTrue(MODULE.evaluate(case, bad))
 
     def test_missing_or_empty_assertions_never_pass(self):
         original = MODULE.load_cases()[6]
@@ -84,7 +84,9 @@ class MethodologyEvalHarnessTests(unittest.TestCase):
             trace = root / "trace.txt"
             trace.write_text("Retraction response trace retained for this test.\n")
             record = {
-                "eval_id": case["eval_id"], "system_id": "test-system", "run_id": "test-run",
+                "eval_id": case["eval_id"],
+                "system_id": "test-system",
+                "run_id": "test-run",
                 "result": case["self_test_result"],
                 "evidence": [{"path": "trace.txt", "sha256": hashlib.sha256(trace.read_bytes()).hexdigest()}],
             }
@@ -105,11 +107,17 @@ class MethodologyEvalHarnessTests(unittest.TestCase):
             path = root / "AR-004.json"
             path.write_text(json.dumps(case["self_test_result"]))
             self.assertEqual(MODULE.run_evaluations([case], results_dir=root)["results"][0]["status"], "FAIL")
-            path.write_text(json.dumps({
-                "eval_id": "AR-004", "system_id": "test", "run_id": "test",
-                "result": case["self_test_result"],
-                "evidence": [{"path": "../outside.txt", "sha256": "a" * 64}],
-            }))
+            path.write_text(
+                json.dumps(
+                    {
+                        "eval_id": "AR-004",
+                        "system_id": "test",
+                        "run_id": "test",
+                        "result": case["self_test_result"],
+                        "evidence": [{"path": "../outside.txt", "sha256": "a" * 64}],
+                    }
+                )
+            )
             failed = MODULE.run_evaluations([case], results_dir=root)["results"][0]
             self.assertEqual(failed["status"], "FAIL")
             self.assertIn("inside the results directory", failed["notes"][0])

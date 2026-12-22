@@ -6,9 +6,9 @@ AI applications differ in their support for file uploads, project instructions, 
 
 ## 1. Obtain the right version
 
-Current v0.2.0+ distributions are proprietary. Read [LICENSE](LICENSE) and use the repository revision or package covered by your written authorization.
+Current v0.3.0+ distributions (current baseline: **v0.4.0**) use tiered licensing configured in [REUSE.toml](REUSE.toml), [LICENSE](LICENSE), and [NOTICE](NOTICE): `Apache-2.0` for Tier 1A schemas and core validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B tooling and methodology guides, and `CC-BY-4.0` for designated open specification/release-note documents. Non-competing personal, research, and internal commercial workflow adoption is permitted under those terms; competing commercial offerings require separate written authorization.
 
-The [v0.1.0 GitHub Release](https://github.com/GannoK/GTS-AI-Research-System-Template/releases/tag/v0.1.0) contains historical public-preview archives. A filename ending in `v0.1.0.zip` identifies that earlier distribution. It is not a download of the current v0.2.1 version. Historical licensing is explained in [LICENSE_HISTORY.md](LICENSE_HISTORY.md).
+The [v0.1.0 GitHub Release](https://github.com/GannoK/GTS-AI-Research-System-Template/releases/tag/v0.1.0) contains historical public-preview archives. A filename ending in `v0.1.0.zip` identifies that earlier distribution and is not a download of the current v0.4.0 release. Historical licensing is explained in [LICENSE_HISTORY.md](LICENSE_HISTORY.md).
 
 For an authorized current project:
 
@@ -126,7 +126,7 @@ Keep the checked-out parent unchanged. Write derivative manifests and resolution
 4. Resolve the component dispositions and complete the applicable [qualification controls](assurance/CONTROL_DOMAINS.md). Passing an integrity check or creating a manifest does not qualify a derivative.
 5. Record the responsible review disposition and track parent compatibility separately from whether the derivative has adopted newer parent changes.
 
-This unreleased hardening candidate cannot currently serve as a qualified released parent. Planning the next version as v0.3.0 does not create its tag, publish it, or qualify any derivative.
+Pin derivatives only to an existing tagged release (such as `v0.4.0` once published) with matching tag, commit SHA, and manifest hashes. Unreleased commits between tags cannot serve as a qualified released parent.
 
 ## Maintainer validation setup
 
@@ -136,9 +136,9 @@ Open a terminal in the repository's top-level folder, where `README.md` and `req
 
 ```bash
 python --version
-python -m pip install -r requirements-dev.txt
-python tools/verify_repository.py
-python -m unittest discover -s tests -v
+python -m pip install --require-hashes --no-deps -r requirements-dev.txt
+python -B tools/verify_repository.py
+python -B -m unittest discover -s tests -v
 ```
 
 The first command must report Python 3.11 or later. Installing with `python -m pip` puts the declared dependencies into that Python environment. The repository uses the standard `jsonschema` validator pinned in the requirements file; missing validation dependencies must be reported rather than silently skipping checks.

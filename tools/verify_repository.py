@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import re
 from pathlib import Path
+from typing import NoReturn
 
 from airst_validate import run_all as airst_run_all
 from assurance_audit import audit as assurance_audit
@@ -38,6 +39,15 @@ REQUIRED = [
     "schemas/methodology-result.schema.json",
     "schemas/qualification-bundle.schema.json",
     "requirements-dev.txt",
+    "requirements-lint.txt",
+    "pyproject.toml",
+    ".gitattributes",
+    "NOTICE",
+    "REUSE.toml",
+    "security/security_profile.yaml",
+    "security/SECURITY_BOUNDARIES.md",
+    "schemas/security-control-evidence.schema.json",
+    "tools/security_evidence_bridge.py",
     "LEGAL/IP_OWNERSHIP_POLICY.md",
     "LEGAL/CONTRIBUTOR_POLICY.md",
     "LEGAL/AI_ASSISTED_AUTHORSHIP_POLICY.md",
@@ -67,7 +77,7 @@ REQUIRED = [
 ]
 
 
-def fail(msg: str) -> None:
+def fail(msg: str) -> NoReturn:
     print(f"FAIL: {msg}")
     raise SystemExit(1)
 

@@ -1,24 +1,45 @@
-GTS AI RESEARCH SYSTEM TEMPLATE — RELEASED DISTRIBUTION (v0.3.0+)
+GTS AI RESEARCH SYSTEM TEMPLATE — TIERED RELEASE DISTRIBUTION (v0.3.0+ / v0.4.0)
 
 Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-This repository uses dual-tier licensing governed by REUSE.toml and LICENSES/:
+This repository uses tiered licensing governed by REUSE.toml, NOTICE, and LICENSES/:
 
-1. TIER 1A — SCHEMAS, CONTRACTS, AND CORE VALIDATORS (Apache-2.0)
-   Machine-readable schemas, invariant definitions, crosswalks, and core
-   validation modules designated under Apache-2.0 in REUSE.toml are licensed
+1. TIER 1A — SCHEMAS, WIRE CONTRACTS, GOVERNANCE MANIFESTS, AND CORE VALIDATORS (Apache-2.0)
+   Machine-readable schemas, invariant definitions, crosswalks, governance manifests,
+   and core validation modules designated under Apache-2.0 in REUSE.toml are licensed
    under the Apache License, Version 2.0 (see LICENSES/Apache-2.0.txt).
 
-2. TIER 1B — METHODOLOGY PACKS, COMPILERS, AND BUILD/EVAL TOOLING
-   Methodology guides, prompts, templates, distribution/sync/upgrade tooling,
-   and evaluation harnesses are governed by FSL-1.1-ALv2 and
-   LicenseRef-GTS-Docs-NonCompeting (see LICENSES/FSL-1.1-ALv2.txt and
-   LICENSES/LicenseRef-GTS-Docs-NonCompeting.txt). Non-competing personal,
-   research, and internal/external workflow adoption is permitted subject to
-   those terms; competing commercial research-template offerings or rebranded
-   resales of Tier 1B materials require separate written authorization.
+2. TIER 1B — METHODOLOGY GUIDES, PROMPTS, AND BUILD/RELEASE/EVAL TOOLING
+   Build, release, and evaluation tooling plus test suites designated under
+   FSL-1.1-ALv2 in REUSE.toml are licensed under the Functional Source License,
+   Version 1.1, ALv2 Future License (see LICENSES/FSL-1.1-ALv2.txt), which converts
+   to Apache-2.0 two years after each release date.
+   Methodology guides, prompts, and research templates designated under
+   LicenseRef-GTS-Docs-NonCompeting in REUSE.toml are governed by
+   LICENSES/LicenseRef-GTS-Docs-NonCompeting.txt. Non-competing personal, academic,
+   and internal commercial workflow adoption is permitted subject to those terms;
+   competing commercial research-template products or rebranded resales require
+   separate written authorization.
 
-3. HISTORICAL v0.1.0 LICENSING
-   Earlier v0.1.0 distributions were offered under Creative Commons Attribution
-   4.0 International (CC BY 4.0). Those valid historical grants are not
-   retroactively revoked. See LICENSE_HISTORY.md and HISTORICAL_PATHS.json.
+3. DESIGNATED OPEN SPECIFICATION AND RELEASE-NOTE DOCUMENTS (CC-BY-4.0)
+   Historical v0.1.0 release notes (RELEASE_NOTES_v0.1.0.md) and designated open
+   specification/release-note documents explicitly mapped to CC-BY-4.0 in REUSE.toml
+   (security/SECURITY_BOUNDARIES.md and RELEASE_NOTES_v0.4.0.md) are licensed under
+   Creative Commons Attribution 4.0 International (see LICENSES/CC-BY-4.0.txt).
+   CC-BY-4.0 never applies to executable source code.
+
+4. USER AND CUSTOMER OUTPUT CARVE-OUT
+   Operators and end users retain 100% ownership and control over their own input
+   data, research questions, prompts, local evidence ledgers, and generated research
+   outputs created using this kit.
+
+5. TRADEMARKS, BRANDS, AND CONTRIBUTIONS
+   No trademark, trade-name, logo, or brand rights are granted (see NOTICE).
+   Substantive inbound contributions intended for project-owned IP require an
+   applicable written agreement (see CONTRIBUTING.md and LEGAL/CONTRIBUTOR_POLICY.md).
+
+6. THIRD-PARTY MATERIALS AND HISTORICAL LICENSING BOUNDARY
+   Third-party tools and dependencies remain governed by their own licenses (see
+   THIRD_PARTY_NOTICES.md). Historical v0.1.0 distributions (CC-BY-4.0) and
+   v0.2.0–v0.2.1 proprietary baselines remain documented in LICENSE_HISTORY.md and
+   protected by HISTORICAL_PATHS.json; prior valid v0.1.0 grants are not revoked.

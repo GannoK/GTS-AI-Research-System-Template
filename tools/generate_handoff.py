@@ -24,20 +24,33 @@ def render_handoff(*, manifest: dict | None = None, qualification: dict | None =
         validate_bundle(qualification)
     lines = ["# GTS-AIRST Handoff", ""]
     if manifest is not None:
-        lines += [f"Derivative: {manifest['derivative']['derivative_id']}",
-                  f"Domain: {manifest['derivative']['domain']}",
-                  f"Parent commit: {manifest['parent']['commit']}",
-                  f"Qualification state: {manifest['qualification']['state']}", ""]
+        lines += [
+            f"Derivative: {manifest['derivative']['derivative_id']}",
+            f"Domain: {manifest['derivative']['domain']}",
+            f"Parent commit: {manifest['parent']['commit']}",
+            f"Qualification state: {manifest['qualification']['state']}",
+            "",
+        ]
     if qualification is not None:
-        lines += [f"Parent qualification state: {qualification['parent_qualification_state']}",
-                  f"Derivative readiness: {qualification['derivative_readiness_state']}",
-                  f"Release readiness: {qualification['release_readiness_state']}",
-                  f"Implementation commit: {qualification['implementation_commit']}",
-                  f"Working tree dirty: {qualification['repository_state']['dirty']}", ""]
-        for title, field in [("Unresolved controls", "controls"), ("Unresolved acceptance criteria", "acceptance_controls")]:
+        lines += [
+            f"Parent qualification state: {qualification['parent_qualification_state']}",
+            f"Derivative readiness: {qualification['derivative_readiness_state']}",
+            f"Release readiness: {qualification['release_readiness_state']}",
+            f"Implementation commit: {qualification['implementation_commit']}",
+            f"Working tree dirty: {qualification['repository_state']['dirty']}",
+            "",
+        ]
+        for title, field in [
+            ("Unresolved controls", "controls"),
+            ("Unresolved acceptance criteria", "acceptance_controls"),
+        ]:
             unresolved = [item for item in qualification[field] if item["status"] in UNRESOLVED]
             lines += [f"## {title}", ""]
-            lines += [f"- {item['control_id']}: {item['status']} — {' '.join(item['notes'])}" for item in unresolved] if unresolved else ["- None"]
+            lines += (
+                [f"- {item['control_id']}: {item['status']} — {' '.join(item['notes'])}" for item in unresolved]
+                if unresolved
+                else ["- None"]
+            )
             lines.append("")
         lines += ["## Limitations", ""] + [f"- {note}" for note in qualification["known_limitations"]]
         lines += ["", "## Next action", "", qualification["proposed_next_action"], ""]

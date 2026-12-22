@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate technical parent identity without granting research qualification."""
+
 from __future__ import annotations
 
 import hashlib
@@ -20,9 +21,7 @@ VERSION = re.compile(
 
 
 def _git(root: Path, *args: str) -> str:
-    return subprocess.check_output(
-        ["git", *args], cwd=root, text=True, stderr=subprocess.PIPE
-    ).strip()
+    return subprocess.check_output(["git", *args], cwd=root, text=True, stderr=subprocess.PIPE).strip()
 
 
 def _manifest_errors(root: Path, tracked: set[str]) -> list[str]:
@@ -68,9 +67,9 @@ def _manifest_errors(root: Path, tracked: set[str]) -> list[str]:
             errors.append(f"parent snapshot checksum mismatch: {rel}")
 
     expected_files = {
-        rel for rel in tracked
-        if PurePosixPath(rel).name != "MANIFEST_SHA256.txt"
-        and "__pycache__" not in PurePosixPath(rel).parts
+        rel
+        for rel in tracked
+        if PurePosixPath(rel).name != "MANIFEST_SHA256.txt" and "__pycache__" not in PurePosixPath(rel).parts
     }
     if set(entries) != expected_files:
         errors.append("parent repository manifest does not exactly cover the tracked snapshot")
@@ -173,9 +172,7 @@ def validate_parent_pin(parent: dict, *, root: Path) -> list[str]:
         if parent[key] != actual:
             errors.append(f"parent.{key} differs from the checked-out snapshot")
         try:
-            committed = subprocess.check_output(
-                ["git", "show", f"{head}:{rel}"], cwd=root, stderr=subprocess.PIPE
-            )
+            committed = subprocess.check_output(["git", "show", f"{head}:{rel}"], cwd=root, stderr=subprocess.PIPE)
         except (OSError, subprocess.CalledProcessError) as exc:
             errors.append(f"cannot read committed parent pin file {rel}: {exc}")
             continue

@@ -255,11 +255,11 @@ A useful operating principle for AI-assisted research is:
 
 ## Current baseline and downloads
 
-**v0.2.1 — Beginner Documentation and Onboarding**
+**v0.4.0 — CI/CD Hardening, CodeQL SAST, Governance Baseline, and Tiered Licensing**
 
-This version adds plain-language AI explanations, clearer getting-started guidance, and a complete worked research example. The research workflow, template fields, rigor profiles, and decision boundaries remain unchanged. See the [v0.2.1 release notes](RELEASE_NOTES_v0.2.1.md) and [changelog](CHANGELOG.md).
+v0.4.0 is declared (`RELEASED`) as the current hardened parent baseline with cross-OS CI verification (`verify` + `verify-windows`), CodeQL SAST, `zizmor` + `actionlint` workflow security auditing, cache-safe `ruff` + `mypy` checks, closed Draft 2020-12 schemas, `ADR-SEC-0000` v1.1 governance (`security/security_profile.yaml`, `security/SECURITY_BOUNDARIES.md`), and reconciled REUSE 3.3 tiered licensing. See the [v0.4.0 release notes](RELEASE_NOTES_v0.4.0.md), [canonical metadata](AIRST_METADATA.json), and [changelog](CHANGELOG.md).
 
-**Development state:** v0.3.0 is declared (`RELEASED`) as the hardened parent baseline with dual-tier licensing (`Apache-2.0` Tier 1A schemas/validators and `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` Tier 1B tooling and methodology materials; see `REUSE.toml` and `LICENSE`). For unreleased commits beyond a tagged release, record the exact commit SHA as well as the release base. See [canonical metadata](AIRST_METADATA.json), [hardening and integration changes](CHANGELOG.md), and the [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
+For unreleased commits beyond a tagged release, record the exact commit SHA as well as the release base. Prior onboarding and reconciliation milestones remain archived in the [v0.2.1 release notes](RELEASE_NOTES_v0.2.1.md) and [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
 
 ## I want you to break this
 
@@ -279,7 +279,7 @@ Concrete criticism is more useful than praise. If possible, identify the failure
 
 Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-Current v0.3.0+ distributions use dual-tier licensing configured in `REUSE.toml` and `LICENSE`: `Apache-2.0` for Tier 1A schemas and core validators, and `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B build/eval tooling and methodology materials.
+Current v0.3.0+ distributions (current baseline: v0.4.0) use tiered licensing configured in `REUSE.toml`, `LICENSE`, and `NOTICE`: `Apache-2.0` for Tier 1A schemas and core validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B build/eval tooling and methodology materials, and `CC-BY-4.0` for designated open specification/release-note documents. Operators retain 100% ownership of their own inputs, local research ledgers, and generated outputs.
 
 Historical v0.1.0 copies distributed under CC BY 4.0 remain governed by that historical grant. See `LICENSE_HISTORY.md`.
 

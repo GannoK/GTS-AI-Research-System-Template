@@ -29,14 +29,16 @@ def resolve_components(manifest: dict, registry: dict) -> tuple[list[dict], list
             action = None
             source = "EXPLICIT_MUTATION_REQUIRED"
             unresolved.append(cid)
-        resolved.append({
-            "component_id": cid,
-            "classification": component["classification"],
-            "effective_mutation": action,
-            "resolution_source": source,
-            "resolution_status": "REVIEW_REQUIRED" if action is None else "RESOLVED",
-            "covered_invariants": component.get("covered_invariants", []),
-        })
+        resolved.append(
+            {
+                "component_id": cid,
+                "classification": component["classification"],
+                "effective_mutation": action,
+                "resolution_source": source,
+                "resolution_status": "REVIEW_REQUIRED" if action is None else "RESOLVED",
+                "covered_invariants": component.get("covered_invariants", []),
+            }
+        )
     return resolved, unresolved
 
 
