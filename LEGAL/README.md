@@ -28,9 +28,12 @@ Keep these concepts separate:
 
 Do not use a repository license as a substitute for a signed contributor, contractor, commercial, royalty, or NDA agreement.
 
-## Historical license
+## License eras and historical boundary
 
-See `../LICENSE_HISTORY.md`. Historical v0.1.0 CC BY 4.0 grants are preserved; current v0.2.0+ distributions are proprietary unless expressly stated otherwise.
+See `../LICENSE`, `../REUSE.toml`, `../NOTICE`, and `../LICENSE_HISTORY.md`:
+- **v0.1.0:** historical CC BY 4.0 public-preview grants are preserved and not retroactively revoked.
+- **v0.2.0–v0.2.1:** historical proprietary baseline (preserved in `LICENSE_HISTORY.md` and `HISTORICAL_PATHS.json`).
+- **v0.3.0+ / v0.4.0:** active tiered licensing (`Apache-2.0` Tier 1A schemas/validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` Tier 1B tooling and methodology materials, and `CC-BY-4.0` on designated open documentation).
 
 ## Counsel
 

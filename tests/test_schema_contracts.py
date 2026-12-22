@@ -22,8 +22,14 @@ class SchemaContractTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         shutil.copytree(ROOT / "schemas", self.root / "schemas")
-        for name in ("AIRST_METADATA.json", "PACK_METADATA.json", "INVARIANTS.json",
-                     "COMPONENT_REGISTRY.json", "ASSURANCE.json", "CITATION.cff"):
+        for name in (
+            "AIRST_METADATA.json",
+            "PACK_METADATA.json",
+            "INVARIANTS.json",
+            "COMPONENT_REGISTRY.json",
+            "ASSURANCE.json",
+            "CITATION.cff",
+        ):
             shutil.copy2(ROOT / name, self.root / name)
         self.root_patch = patch.object(airst_validate, "ROOT", self.root)
         self.root_patch.start()
@@ -83,8 +89,10 @@ class SchemaContractTests(unittest.TestCase):
 
     def test_template_mode_cannot_claim_qualified_or_populated_parent(self):
         base = json.loads((ROOT / "07_TEMPLATES/13_DERIVATIVE_MUTATION_MANIFEST_TEMPLATE.json").read_text())
-        for change in (lambda value: value["qualification"].update(state="QUALIFIED"),
-                       lambda value: value["parent"].update(commit="a" * 40)):
+        for change in (
+            lambda value: value["qualification"].update(state="QUALIFIED"),
+            lambda value: value["parent"].update(commit="a" * 40),
+        ):
             value = copy.deepcopy(base)
             change(value)
             path = self.root / "template.json"
@@ -105,7 +113,9 @@ class SchemaContractTests(unittest.TestCase):
 
     def test_unresolved_remote_references_fail_without_network_access(self):
         path = self.root / "remote.schema.json"
-        path.write_text(json.dumps({"$schema": DRAFT, "$id": "urn:test:remote", "$ref": "https://example.invalid/schema"}))
+        path.write_text(
+            json.dumps({"$schema": DRAFT, "$id": "urn:test:remote", "$ref": "https://example.invalid/schema"})
+        )
         with patch("urllib.request.urlopen", side_effect=AssertionError("network access attempted")):
             errors = validate_instance({}, path)
         self.assertTrue(errors)

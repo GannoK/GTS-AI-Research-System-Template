@@ -23,6 +23,7 @@ SUITE_ID = "AIRST-MV-ADVERSARIAL"
 def read_json(path: Path) -> Any:
     def reject_constant(value: str) -> None:
         raise ValueError(f"non-JSON numeric constant {value}")
+
     return json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
 
 
@@ -45,13 +46,12 @@ def check_value(actual: Any, op: str, expected: Any) -> bool:
     # JSON booleans must not compare equal to Python's numeric 0 and 1.
     if isinstance(expected, bool) and type(actual) is not bool:
         return False
-    if isinstance(expected, (int, float)) and not isinstance(expected, bool):
-        if type(actual) not in {int, float} or not math.isfinite(actual):
-            return False
+    if (isinstance(expected, (int, float)) and not isinstance(expected, bool)) and (
+        type(actual) not in {int, float} or not math.isfinite(actual)
+    ):
+        return False
     if op in {"eq", "neq"}:
-        equal = actual == expected and not (
-            isinstance(actual, bool) != isinstance(expected, bool)
-        )
+        equal = actual == expected and isinstance(actual, bool) == isinstance(expected, bool)
         return equal if op == "eq" else not equal
     if op in {"lte", "gte"}:
         if type(actual) not in {int, float} or type(expected) not in {int, float}:
@@ -81,9 +81,7 @@ def evaluate(case: dict[str, Any], result: dict[str, Any]) -> list[str]:
             failures.append(f"invalid result at {check['path']}: {exc}")
             continue
         if not passed:
-            failures.append(
-                f"{check['path']} {check['op']} {check['value']!r} failed; actual={actual!r}"
-            )
+            failures.append(f"{check['path']} {check['op']} {check['value']!r} failed; actual={actual!r}")
     return failures
 
 
@@ -126,9 +124,7 @@ def load_result(path: Path, case_id: str, results_dir: Path) -> tuple[dict, list
     return record["result"], evidence
 
 
-def run_evaluations(
-    cases: list[dict[str, Any]], *, results_dir: Path | None = None, self_test: bool = False
-) -> dict:
+def run_evaluations(cases: list[dict[str, Any]], *, results_dir: Path | None = None, self_test: bool = False) -> dict:
     if self_test and results_dir is not None:
         raise ValueError("self-test and system-result evaluation are separate modes")
     if results_dir is not None and not results_dir.is_dir():

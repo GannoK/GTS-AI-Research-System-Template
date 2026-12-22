@@ -1,0 +1,19 @@
+GTS AI Research System Template (GTS-AIRST)
+Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions)
+
+This repository uses tiered licensing under ADR-IP-0001 and REUSE 3.3 (see LICENSE, REUSE.toml, and LICENSES/):
+- Tier 1A schemas, wire contracts, governance manifests, and core validators: Apache-2.0
+- Tier 1B build/release/evaluation tooling and test suites: FSL-1.1-ALv2
+- Tier 1B research guides, prompts, and prose templates: LicenseRef-GTS-Docs-NonCompeting
+- Designated open specification and release-note documents (security/SECURITY_BOUNDARIES.md,
+  RELEASE_NOTES_v0.1.0.md, RELEASE_NOTES_v0.4.0.md): CC-BY-4.0 (documentation only; never code)
+
+User and Customer Output Carve-Out:
+Operators retain 100% ownership of their own input data, local research ledgers, prompts,
+and generated outputs produced while using this kit.
+
+Trademark and Brand Reservation:
+All brand names, trademarks, service marks, and trade dress — including Guild Technology Solutions,
+GTS, Personal Systems Intelligence (PSI), Hikari, Hikari Enterprise, Guild Linux, Guild Assurance,
+and Loom/PSDL — remain the exclusive property of Kyle Gannon / Guild Technology Solutions and are
+excluded from all copyright and patent license grants.

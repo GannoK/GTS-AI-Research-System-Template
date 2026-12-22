@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [main]
 
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 permissions:
   contents: read
 
@@ -18,27 +22,32 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
       # The default pull-request checkout tests GitHub's proposed merge result.
-      - name: Install validation dependencies
-        run: python -m pip install --require-hashes -r requirements-dev.txt
+      - name: Install hash-locked validation dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.txt
 
       - name: Verify repository integrity
-        run: python tools/verify_repository.py
+        run: python -B tools/verify_repository.py
 
       - name: Run assurance policy audit
-        run: python tools/assurance_audit.py
+        run: python -B tools/assurance_audit.py
 
       - name: Validate derivative template contract
-        run: python tools/airst_validate.py --derivative-manifest 07_TEMPLATES/13_DERIVATIVE_MUTATION_MANIFEST_TEMPLATE.json --allow-template
+        run: python -B tools/airst_validate.py --derivative-manifest 07_TEMPLATES/13_DERIVATIVE_MUTATION_MANIFEST_TEMPLATE.json --allow-template
 
       - name: Run methodology eval harness self-test
-        run: python tools/run_methodology_evals.py --self-test
+        run: python -B tools/run_methodology_evals.py --self-test
 
       - name: Run assurance and hardening regression tests
-        run: python -m unittest discover -s tests -v
+        run: python -B -m unittest discover -s tests -v
 
       - name: Generate qualification candidate bundle
-        run: python tools/generate_qualification_bundle.py --output dist/airst-qualification-bundle.json
+        run: python -B tools/generate_qualification_bundle.py --output dist/airst-qualification-bundle.json
 
       - name: Upload qualification candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -46,3 +55,94 @@ jobs:
           name: airst-qualification-${{ github.sha }}
           path: dist/airst-qualification-bundle.json
           retention-days: 30
+
+  verify-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout (LF enforced via .gitattributes)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install hash-locked validation dependencies
+        run: python -m pip install --require-hashes --no-deps -r requirements-dev.txt
+
+      - name: Verify repository integrity (Windows seam)
+        run: python -B tools/verify_repository.py
+
+      - name: Run assurance policy audit (Windows seam)
+        run: python -B tools/assurance_audit.py
+
+      - name: Run regression test suite (Windows seam)
+        run: python -B -m unittest discover -s tests -v
+
+  lint-and-typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install hash-locked validation and lint dependencies
+        run: |
+          python -m pip install --require-hashes --no-deps -r requirements-dev.txt
+          python -m pip install --require-hashes --no-deps -r requirements-lint.txt
+
+      - name: Run ruff lint (cache isolated to RUNNER_TEMP)
+        run: ruff check --cache-dir "${RUNNER_TEMP}/ruff-cache" tools tests
+
+      - name: Run ruff format check (cache isolated to RUNNER_TEMP)
+        run: ruff format --check --cache-dir "${RUNNER_TEMP}/ruff-cache" tools tests
+
+      - name: Run mypy type check (cache isolated to RUNNER_TEMP)
+        run: mypy --cache-dir "${RUNNER_TEMP}/mypy-cache" tools tests
+
+      - name: Re-verify manifest bijection after static analysis
+        run: python -B tools/verify_repository.py
+
+  workflow-security:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install hash-locked workflow security scanners
+        run: python -m pip install --require-hashes --no-deps -r requirements-lint.txt
+
+      - name: Audit GitHub Actions workflows with zizmor (offline plain non-zero exit mode)
+        run: zizmor --offline --strict-collection .
+
+      - name: Lint GitHub Actions workflows with actionlint
+        run: actionlint
+
+      - name: Verify workflow pinning policy
+        run: python -B tools/assurance_audit.py
+
+  reuse-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify REUSE 3.3 SPDX compliance
+        uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5 # v6.0.0

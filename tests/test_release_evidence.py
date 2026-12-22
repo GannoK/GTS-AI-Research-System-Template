@@ -12,7 +12,6 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-
 SPEC = importlib.util.spec_from_file_location(
     "build_release_evidence", Path(__file__).resolve().parents[1] / "tools" / "build_release_evidence.py"
 )
@@ -42,22 +41,23 @@ class ReleaseEvidenceTests(unittest.TestCase):
         for key in ("GITHUB_REF", "GITHUB_REF_TYPE", "GITHUB_REF_NAME", "GITHUB_REPOSITORY"):
             os.environ.pop(key, None)
 
-        self.write_json("AIRST_METADATA.json", {
-            "release_state": {
-                "development_state": "RELEASED",
-                "new_release_declared": True,
-                "last_declared_version": "0.3.0",
-            }
-        })
+        self.write_json(
+            "AIRST_METADATA.json",
+            {
+                "release_state": {
+                    "development_state": "RELEASED",
+                    "new_release_declared": True,
+                    "last_declared_version": "0.3.0",
+                }
+            },
+        )
         self.write_json("PACK_METADATA.json", {"version": "0.3.0"})
         self.write_json("ASSURANCE.json", {"assurance_profile": "test-fixture"})
         (self.root / "README.md").write_text("Isolated release guard fixture.\n", encoding="utf-8")
         self.commit("Initial released fixture")
 
     def git(self, *args: str) -> str:
-        return subprocess.check_output(
-            ["git", *args], cwd=self.root, text=True, stderr=subprocess.PIPE
-        ).strip()
+        return subprocess.check_output(["git", *args], cwd=self.root, text=True, stderr=subprocess.PIPE).strip()
 
     def write_json(self, name: str, value: dict) -> None:
         (self.root / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
@@ -136,11 +136,14 @@ class ReleaseEvidenceTests(unittest.TestCase):
 
     def test_released_annotated_tag_builds_identical_archives(self) -> None:
         self.git("tag", "--annotate", "v0.3.0", "-m", "Released fixture")
-        with mock.patch.dict(os.environ, {
-            "GITHUB_REF_TYPE": "tag",
-            "GITHUB_REF_NAME": "v0.3.0",
-            "GITHUB_REF": "refs/tags/v0.3.0",
-        }):
+        with mock.patch.dict(
+            os.environ,
+            {
+                "GITHUB_REF_TYPE": "tag",
+                "GITHUB_REF_NAME": "v0.3.0",
+                "GITHUB_REF": "refs/tags/v0.3.0",
+            },
+        ):
             code, stdout = self.build()
             self.assertEqual(code, 0, stdout)
             archive = self.output / "gts-ai-research-system-template-v0.3.0.tar.gz"

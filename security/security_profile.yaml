@@ -1,0 +1,131 @@
+schema_version: gts.security.boundaries/v1.1
+master_template_id: ADR-SEC-0000
+ip_standard_id: ADR-IP-0001
+project_id: gts-ai-research-system-template
+software_class: research_pipeline_template
+active_profiles:
+- A_CORE_CONTAINMENT
+- B_EPHEMERAL_PROVENANCE
+governance:
+  human_spec_path: security/SECURITY_BOUNDARIES.md
+  owner: Guild Technology Solutions
+  review_cadence: on_architecture_or_boundary_change
+excluded_forensic_paths:
+- F02
+- F05
+- F07
+- F08
+- native
+- Hikari-Hermes-Pilot
+rules:
+  SEC-BOUND-0001:
+    title: Zero Universal Shell or Unrestricted Execution
+    profile: A_CORE_CONTAINMENT
+    status: ENFORCED
+    mechanism: All repository validators, derivative resolvers, and release tools run as pure Python modules
+      with explicit shell=False argument arrays and zero eval/exec primitives.
+  SEC-BOUND-0002:
+    title: Local Policy Engine as Authoritative Enforcer
+    profile: A_CORE_CONTAINMENT
+    status: ENFORCED
+    mechanism: tools/verify_repository.py, tools/airst_validate.py, tools/assurance_audit.py, and tools/security_evidence_bridge.py
+      fail closed (exit 1) on manifest drift, unpinned workflows, evidence-root traversal, raw-score laundering,
+      rigor downgrades, or AI self-approval.
+  SEC-BOUND-0003:
+    title: Isolated Cryptographic Trust Contexts
+    profile: D_MULTITENANT_FLEET
+    status: NOT_APPLICABLE
+    rationale: GTS-AIRST is a standalone public research template and offline validation toolkit with
+      zero multi-tenant customer fleet TLS or KMS trust contexts.
+  SEC-BOUND-0004:
+    title: Short-Lived Ephemeral Capability Envelopes
+    profile: B_EPHEMERAL_PROVENANCE
+    status: ADAPTED
+    mechanism: CI jobs execute with least-privilege GITHUB_TOKEN read permissions by default, persist-credentials
+      disabled, explicit job-scoped OIDC id-token grants only on attested release and scorecard jobs,
+      and manifest SHA-256 bijection pinning.
+    rationale: Adapted for a static public GitHub template and local offline worktrees using short-lived
+      OIDC tokens and cryptographic manifest digests rather than cloud KMS action tokens.
+  SEC-BOUND-0005:
+    title: Independent Cryptographic Trust Chains
+    profile: B_EPHEMERAL_PROVENANCE
+    status: ENFORCED
+    mechanism: Tag-triggered release archives and qualification bundles are attested independently via
+      GitHub Actions OIDC SLSA provenance (actions/attest) and verified by consumers with gh attestation
+      verify --deny-self-hosted-runners, separated from runtime AI sessions.
+  SEC-BOUND-0006:
+    title: Ring-Based Deployment & Rollout Isolation
+    profile: C_STAGED_OPERATIONS
+    status: NOT_APPLICABLE
+    rationale: GTS-AIRST publishes immutable versioned Git tags and static archives with no automated
+      fleet push daemon; downstream adoption is explicitly pinned via DERIVATIVE_CONTRACT.md.
+  SEC-BOUND-0007:
+    title: Multi-Party Authorization & High-Risk Ceremony
+    profile: C_STAGED_OPERATIONS
+    status: ADAPTED
+    mechanism: Protected main branch promotion requires passing Repository Quality, CodeQL SAST, workflow-security,
+      and REUSE gates inside an isolated worktree PR followed by an explicit operator merge and tag signing
+      ceremony.
+    rationale: Solo-maintainer Two-Ceremony adaptation (automated CI and offline verification gate plus
+      explicit human merge and release ceremony) applies until additional maintainers are onboarded.
+  SEC-BOUND-0008:
+    title: Strict Hub-and-Spoke Isolation
+    profile: D_MULTITENANT_FLEET
+    status: NOT_APPLICABLE
+    rationale: GTS-AIRST has no multi-tenant relay hub or network broker; all core validation runs locally
+      and offline.
+  SEC-BOUND-0009:
+    title: Independent Emergency Cut-Off Switches
+    profile: A_CORE_CONTAINMENT
+    status: ENFORCED
+    mechanism: Every validator fails closed before writing release artifacts (build_release_evidence.py
+      aborts before creating dist/ on any release-identity mismatch), and workflows support immediate
+      GitHub Actions cancellation without mutating repository state.
+  SEC-BOUND-0010:
+    title: Component Blast Radius Matrix
+    profile: A_CORE_CONTAINMENT
+    status: ENFORCED
+    mechanism: Documented in security/SECURITY_BOUNDARIES.md under section 4 Blast Radius Matrix covering
+      repository validators, CI/CD pipelines, security evidence bridge, release provenance builder, and
+      prompt/document surfaces.
+ip_governance:
+  copyright_owner: Guild Technology Solutions
+  ownership_transfer_permitted: false
+  primary_tier: TIER_1B_SOURCE_AVAILABLE
+  primary_license_spdx: Apache-2.0 AND FSL-1.1-ALv2
+  documentation_license_spdx: LicenseRef-GTS-Docs-NonCompeting
+  inbound_contribution_policy: gts_cla_required
+  reuse_toml_present: true
+  notice_present: true
+  allowed_in_process_dependency_licenses:
+  - Apache-2.0
+  - MIT
+  - BSD-2-Clause
+  - BSD-3-Clause
+  - ISC
+  - 0BSD
+  - PSF-2.0
+  - Python-2.0
+  - Unlicense
+  quarantined_tier_3_adapters: []
+compliance_mappings:
+  claim_policy: strict_aligned_vs_conformant
+  mechanically_verified:
+  - standard: FSFE-REUSE-3.3
+    verifier: reuse lint and fsfe/reuse-action in .github/workflows/quality.yml
+  - standard: JSON-Schema-2020-12
+    verifier: tools/airst_validate.py and tools/schema_validation.py
+  - standard: SLSA-v1.2-Sigstore
+    verifier: actions/attest in .github/workflows/release-evidence.yml and gh attestation verify --deny-self-hosted-runners
+  architecturally_aligned:
+    ai_agent_security:
+    - OWASP-LLM-Top-10-2026:LLM01..LLM08
+    - OWASP-Agentic-Top-10-2026:ASI01..ASI05
+    - MITRE-ATLAS-v2026.09:AML.M0037
+    supply_chain_and_models:
+    - NIST-SP-800-218-SSDF-v1.1
+    - OpenSSF-Scorecard
+    - OpenChain-ISO-IEC-5230:2020
+    governance_and_safety:
+    - ISO-IEC-42001:2023
+    - STAMP-STPA

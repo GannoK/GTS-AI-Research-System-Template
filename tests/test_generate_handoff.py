@@ -11,8 +11,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
-import generate_handoff as HANDOFF
 from test_qualification_bundle import sample_bundle
+
+import generate_handoff as HANDOFF
 
 
 class GenerateHandoffTests(unittest.TestCase):

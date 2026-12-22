@@ -15,15 +15,33 @@ import run_methodology_evals as EVALS
 def bundle_inputs():
     # Pure synthetic command results: bundle tests never execute the unit suite.
     cases = EVALS.load_cases()
-    validator_ids = ["RI-IDENTITY", "RI-SCHEMAS", "RI-HISTORICAL-NO-TOUCH", "RI-SECRET-EXPOSURE", "DQ-INVARIANTS", "DQ-COMPONENT-REGISTRY"]
-    validator = {"results": [{"control_id": cid, "status": "PASS", "evidence": ["test fixture"]} for cid in validator_ids]}
-    commands = [{"control_id": cid, "status": "PASS", "command": ["fixture-only"], "returncode": 0,
-                 "stdout": "test fixture", "stderr": ""}
-                for cid in ["RI-REPOSITORY", "RI-AIRST-VALIDATION", "MV-EVAL-HARNESS", "RI-UNIT-TESTS"]]
+    validator_ids = [
+        "RI-IDENTITY",
+        "RI-SCHEMAS",
+        "RI-HISTORICAL-NO-TOUCH",
+        "RI-SECRET-EXPOSURE",
+        "DQ-INVARIANTS",
+        "DQ-COMPONENT-REGISTRY",
+    ]
+    validator = {
+        "results": [{"control_id": cid, "status": "PASS", "evidence": ["test fixture"]} for cid in validator_ids]
+    }
+    commands = [
+        {
+            "control_id": cid,
+            "status": "PASS",
+            "command": ["fixture-only"],
+            "returncode": 0,
+            "stdout": "test fixture",
+            "stderr": "",
+        }
+        for cid in ["RI-REPOSITORY", "RI-AIRST-VALIDATION", "MV-EVAL-HARNESS", "RI-UNIT-TESTS"]
+    ]
     commands[1]["stdout"] = json.dumps(validator)
     commands[2]["stdout"] = json.dumps(EVALS.run_evaluations(cases, self_test=True))
     return {
-        "commands": commands, "methodology": EVALS.run_evaluations(cases),
+        "commands": commands,
+        "methodology": EVALS.run_evaluations(cases),
         "assurance": EVALS.read_json(ROOT / "ASSURANCE.json"),
         "control_map": EVALS.read_json(ROOT / "evals/methodology/CONTROL_MAP.json"),
         "acceptance": EVALS.read_json(ROOT / "HARDENING/AIRST-HARDENING-001-ACCEPTANCE.json"),
@@ -45,7 +63,9 @@ class QualificationBundleTests(unittest.TestCase):
         self.assertTrue(set(inputs["assurance"]["required_checks"]) <= rows.keys())
         for manual in inputs["assurance"]["manual_controls"]:
             self.assertEqual(rows[manual["control_id"]]["status"], "MANUAL")
-        self.assertEqual({r["control_id"] for r in bundle["acceptance_controls"]}, {f"AC-{n:02d}" for n in range(1, 16)})
+        self.assertEqual(
+            {r["control_id"] for r in bundle["acceptance_controls"]}, {f"AC-{n:02d}" for n in range(1, 16)}
+        )
         self.assertEqual(rows["MV-EVAL-HARNESS"]["status"], "PASS")
         self.assertEqual(rows["MV-CONTRADICTION"]["status"], "UNKNOWN")
         self.assertEqual(bundle["parent_qualification_state"], "QUALIFICATION_CANDIDATE_EVIDENCE_INCOMPLETE")
@@ -86,7 +106,12 @@ class QualificationBundleTests(unittest.TestCase):
 
     def test_current_release_narrative_comes_from_metadata(self):
         inputs = bundle_inputs()
-        inputs["metadata"]["release_state"].update(last_declared_version="0.2.1", next_planned_version="0.3.0", development_state="UNRELEASED_POST_V0_2_1_HARDENING", new_release_declared=False)
+        inputs["metadata"]["release_state"].update(
+            last_declared_version="0.2.1",
+            next_planned_version="0.3.0",
+            development_state="UNRELEASED_POST_V0_2_1_HARDENING",
+            new_release_declared=False,
+        )
         bundle = BUNDLE.build_bundle(**inputs)
         self.assertEqual(bundle["release_state"], inputs["metadata"]["release_state"])
         self.assertIn("0.2.1", bundle["compatibility_findings"][0])

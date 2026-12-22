@@ -170,7 +170,27 @@
       },
       "uniqueItems": true,
       "minItems": 1
+    },
+    "$schema": {
+      "type": "string"
+    },
+    "project_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "creator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rigor_profiles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 1
     }
   },
-  "additionalProperties": true
+  "additionalProperties": false
 }

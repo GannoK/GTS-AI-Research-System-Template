@@ -26,7 +26,7 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
 SPDX-License-Identifier = "FSL-1.1-ALv2"
 
-# Tier 1A Permissive Schemas, Contracts, and Core Validators
+# Tier 1A Permissive Schemas, Contracts, Governance Manifests, and Core Validators
 [[annotations]]
 path = [
   "schemas/**",
@@ -39,10 +39,15 @@ path = [
   "COMPONENT_REGISTRY.json",
   "HISTORICAL_PATHS.json",
   "CITATION.cff",
+  "NOTICE",
   "REUSE.toml",
   "MANIFEST_SHA256.txt",
   "requirements-dev.txt",
+  "requirements-lint.txt",
+  "pyproject.toml",
+  ".gitattributes",
   ".gitignore",
+  "security/security_profile.yaml",
   "tools/airst_validate.py",
   "tools/assurance_audit.py",
   "tools/check_parent_compatibility.py",
@@ -57,11 +62,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
 SPDX-License-Identifier = "Apache-2.0"
 
-# Historical v0.1.0 boundary artifacts (external annotation only; files untouched)
+# Open Specification / Historical CC-BY-4.0 Artifacts
 [[annotations]]
 path = [
   "RELEASE_NOTES_v0.1.0.md",
+  "RELEASE_NOTES_v0.4.0.md",
+  "security/SECURITY_BOUNDARIES.md",
 ]
 precedence = "override"
-SPDX-FileCopyrightText = "2026 Kyle Gannon"
+SPDX-FileCopyrightText = "2026 Kyle Gannon (Guild Technology Solutions)"
 SPDX-License-Identifier = "CC-BY-4.0"

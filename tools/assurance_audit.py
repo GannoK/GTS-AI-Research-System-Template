@@ -30,7 +30,11 @@ def workflow_findings(path: Path) -> list[str]:
             findings.append(f"{display}: unpinned action {action}@{ref}")
     if "permissions:" not in text:
         findings.append(f"{display}: missing explicit permissions")
-    if "actions/checkout@" in text and "persist-credentials: false" not in text:
+    if re.search(r"^\s*permissions:\s*write-all\b", text, re.MULTILINE):
+        findings.append(f"{display}: write-all permissions are forbidden")
+    checkout_count = text.count("actions/checkout@")
+    persist_false_count = text.count("persist-credentials: false")
+    if checkout_count > persist_false_count:
         findings.append(f"{display}: checkout must disable credential persistence")
     return findings
 
@@ -62,7 +66,7 @@ def audit() -> tuple[list[str], list[str]]:
 
     try:
         manifest = json.loads((ROOT / "ASSURANCE.json").read_text(encoding="utf-8"))
-    except Exception as exc:
+    except (OSError, UnicodeError, ValueError) as exc:
         failures.append(f"ASSURANCE.json invalid: {exc}")
         manifest = {}
 

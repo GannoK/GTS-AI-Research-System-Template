@@ -9,7 +9,6 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 import airst_validate as MODULE
-
 from derivative_fixtures import ReleasedParent
 
 
@@ -29,23 +28,35 @@ class DerivativeContractTests(unittest.TestCase):
 
     def test_core_replacement_is_rejected(self):
         data = self.parent.manifest()
-        data["mutations"] = [{
-            "component_id": "core-research-invariants", "mutation": "REPLACE",
-            "rationale": "Regression fixture", "covered_invariants": data["preserved_invariants"],
-            "invariant_impact": "REQUIRES_REVIEW", "coverage_evidence": ["test"],
-            "qualification_controls": [], "decision_refs": [],
-        }]
+        data["mutations"] = [
+            {
+                "component_id": "core-research-invariants",
+                "mutation": "REPLACE",
+                "rationale": "Regression fixture",
+                "covered_invariants": data["preserved_invariants"],
+                "invariant_impact": "REQUIRES_REVIEW",
+                "coverage_evidence": ["test"],
+                "qualification_controls": [],
+                "decision_refs": [],
+            }
+        ]
         errors = self.validate(data)
         self.assertTrue(any("not permitted" in error for error in errors), errors)
 
     def test_replace_requires_coverage_evidence(self):
         data = self.parent.manifest()
-        data["mutations"] = [{
-            "component_id": "source-register", "mutation": "REPLACE",
-            "rationale": "Regression fixture", "covered_invariants": [],
-            "invariant_impact": "NONE", "coverage_evidence": [],
-            "qualification_controls": [], "decision_refs": [],
-        }]
+        data["mutations"] = [
+            {
+                "component_id": "source-register",
+                "mutation": "REPLACE",
+                "rationale": "Regression fixture",
+                "covered_invariants": [],
+                "invariant_impact": "NONE",
+                "coverage_evidence": [],
+                "qualification_controls": [],
+                "decision_refs": [],
+            }
+        ]
         errors = self.validate(data)
         self.assertTrue(any("coverage_evidence" in error for error in errors), errors)
 
@@ -64,8 +75,10 @@ class DerivativeContractTests(unittest.TestCase):
     def test_unresolved_domain_components_cannot_claim_qualification(self):
         data = self.parent.manifest()
         data["qualification"].update(
-            state="QUALIFIED", bundle_ref="review/qualification.json",
-            qualified_parent_commit=data["parent"]["commit"], last_reviewed_at="2026-01-01T00:00:00Z",
+            state="QUALIFIED",
+            bundle_ref="review/qualification.json",
+            qualified_parent_commit=data["parent"]["commit"],
+            last_reviewed_at="2026-01-01T00:00:00Z",
         )
         errors = self.validate(data)
         self.assertTrue(errors, "unresolved domain placeholders must not validate as QUALIFIED")

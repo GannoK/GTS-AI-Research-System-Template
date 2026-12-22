@@ -16,9 +16,8 @@ import airst_validate
 import check_parent_compatibility
 import instantiate_derivative
 import resolve_derivative
-from parent_snapshot import validate_parent_pin
-
 from derivative_fixtures import ReleasedParent
+from parent_snapshot import validate_parent_pin
 
 
 class ParentSnapshotTests(unittest.TestCase):
@@ -39,10 +38,22 @@ class ParentSnapshotTests(unittest.TestCase):
 
     def instantiate(self, output: Path, *, version=None, tag=None, commit=None):
         args = [
-            "--derivative-id", "TEST", "--name", "Test derivative", "--domain", "test",
-            "--owning-project", "TEST", "--repository", "example/test",
-            "--parent-version", version or self.parent.version,
-            "--parent-tag", tag or self.parent.tag, "--output", output,
+            "--derivative-id",
+            "TEST",
+            "--name",
+            "Test derivative",
+            "--domain",
+            "test",
+            "--owning-project",
+            "TEST",
+            "--repository",
+            "example/test",
+            "--parent-version",
+            version or self.parent.version,
+            "--parent-tag",
+            tag or self.parent.tag,
+            "--output",
+            output,
         ]
         if commit is not None:
             args.extend(["--parent-commit", commit])

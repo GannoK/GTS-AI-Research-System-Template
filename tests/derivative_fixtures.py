@@ -1,4 +1,5 @@
 """Isolated, genuinely tagged parent snapshots for derivative regressions."""
+
 from __future__ import annotations
 
 import hashlib
@@ -34,12 +35,24 @@ class ReleasedParent:
     def git(self, *args: str) -> str:
         return subprocess.check_output(
             [
-                "git", "-c", "init.defaultBranch=main",
-                "-c", "user.name=AIRST Regression Tests",
-                "-c", "user.email=airst-tests@example.invalid",
-                "-c", "commit.gpgsign=false", "-c", "tag.gpgsign=false",
-                "-c", "core.hooksPath=/dev/null", *args,
-            ], cwd=self.root, text=True, stderr=subprocess.PIPE,
+                "git",
+                "-c",
+                "init.defaultBranch=main",
+                "-c",
+                "user.name=AIRST Regression Tests",
+                "-c",
+                "user.email=airst-tests@example.invalid",
+                "-c",
+                "commit.gpgsign=false",
+                "-c",
+                "tag.gpgsign=false",
+                "-c",
+                "core.hooksPath=/dev/null",
+                *args,
+            ],
+            cwd=self.root,
+            text=True,
+            stderr=subprocess.PIPE,
         ).strip()
 
     def write_json(self, name: str, value: dict) -> None:
@@ -48,16 +61,17 @@ class ReleasedParent:
     def refresh_manifest(self) -> None:
         files = sorted(
             (
-                path for path in self.root.rglob("*")
+                path
+                for path in self.root.rglob("*")
                 if path.is_file()
                 and path.name != "MANIFEST_SHA256.txt"
                 and ".git" not in path.relative_to(self.root).parts
                 and "__pycache__" not in path.relative_to(self.root).parts
-            ), key=lambda path: path.relative_to(self.root).as_posix(),
+            ),
+            key=lambda path: path.relative_to(self.root).as_posix(),
         )
         text = "".join(
-            f"{hashlib.sha256(path.read_bytes()).hexdigest()}  "
-            f"{path.relative_to(self.root).as_posix()}\n"
+            f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(self.root).as_posix()}\n"
             for path in files
         )
         (self.root / "MANIFEST_SHA256.txt").write_text(text, encoding="utf-8")
@@ -77,32 +91,43 @@ class ReleasedParent:
             "tag": self.tag,
             "commit": self.git("rev-parse", "HEAD"),
             "repository_manifest_sha256": hashlib.sha256((self.root / "MANIFEST_SHA256.txt").read_bytes()).hexdigest(),
-            "component_registry_sha256": hashlib.sha256((self.root / "COMPONENT_REGISTRY.json").read_bytes()).hexdigest(),
+            "component_registry_sha256": hashlib.sha256(
+                (self.root / "COMPONENT_REGISTRY.json").read_bytes()
+            ).hexdigest(),
         }
 
     def manifest(self, *, complete: bool = False) -> dict:
-        data = json.loads((PROJECT_ROOT / "07_TEMPLATES/13_DERIVATIVE_MUTATION_MANIFEST_TEMPLATE.json").read_text(encoding="utf-8"))
+        data = json.loads(
+            (PROJECT_ROOT / "07_TEMPLATES/13_DERIVATIVE_MUTATION_MANIFEST_TEMPLATE.json").read_text(encoding="utf-8")
+        )
         data["manifest_id"] = "TEST-DERIVATIVE"
         data["parent"] = self.parent_pin()
         data["derivative"].update(
-            derivative_id="TEST", name="Test derivative", domain="regression testing",
-            owning_project="TEST", repository="example/test",
+            derivative_id="TEST",
+            name="Test derivative",
+            domain="regression testing",
+            owning_project="TEST",
+            repository="example/test",
         )
-        data["upstream"].update(last_parent_review_version=self.version, last_parent_review_commit=data["parent"]["commit"])
+        data["upstream"].update(
+            last_parent_review_version=self.version, last_parent_review_commit=data["parent"]["commit"]
+        )
         if complete:
             registry = json.loads((self.root / "COMPONENT_REGISTRY.json").read_text(encoding="utf-8"))
             for component in registry["components"]:
                 if "PRESERVE" not in component["mutation_permissions"]:
-                    data["mutations"].append({
-                        "component_id": component["component_id"],
-                        "mutation": "SPECIALIZE",
-                        "rationale": "Define the regression fixture's domain-specific criteria.",
-                        "covered_invariants": component["covered_invariants"],
-                        "invariant_impact": "NONE",
-                        "coverage_evidence": [],
-                        "qualification_controls": component["qualification_controls"],
-                        "decision_refs": [],
-                    })
+                    data["mutations"].append(
+                        {
+                            "component_id": component["component_id"],
+                            "mutation": "SPECIALIZE",
+                            "rationale": "Define the regression fixture's domain-specific criteria.",
+                            "covered_invariants": component["covered_invariants"],
+                            "invariant_impact": "NONE",
+                            "coverage_evidence": [],
+                            "qualification_controls": component["qualification_controls"],
+                            "decision_refs": [],
+                        }
+                    )
         return data
 
     def write_manifest(self, data: dict) -> Path:

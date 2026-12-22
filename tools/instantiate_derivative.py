@@ -26,7 +26,9 @@ def main() -> int:
     parser.add_argument("--parent-version", required=True)
     parser.add_argument("--parent-tag", required=True)
     parser.add_argument("--parent-commit")
-    parser.add_argument("--output", type=Path, required=True, help="manifest path in a derivative workspace outside the parent checkout")
+    parser.add_argument(
+        "--output", type=Path, required=True, help="manifest path in a derivative workspace outside the parent checkout"
+    )
     args = parser.parse_args()
 
     if args.output.resolve().is_relative_to(ROOT.resolve()):

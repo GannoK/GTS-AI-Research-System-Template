@@ -1,4 +1,5 @@
 """Validate local contracts with JSON Schema Draft 2020-12, without network retrieval."""
+
 from __future__ import annotations
 
 import json
@@ -38,9 +39,6 @@ def validate_instance(data: Any, schema_path: Path) -> list[str]:
         # An explicit empty registry disables implicit remote resource retrieval.
         validator = Draft202012Validator(_load_schema(schema_path), registry=Registry())
         found = sorted(validator.iter_errors(data), key=lambda item: tuple(map(str, item.absolute_path)))
-        return [
-            f"{schema_path.name}:{'.'.join(map(str, item.absolute_path)) or '$'}: {item.message}"
-            for item in found
-        ]
+        return [f"{schema_path.name}:{'.'.join(map(str, item.absolute_path)) or '$'}: {item.message}" for item in found]
     except (OSError, ValueError, Unresolvable) as exc:
         return [f"{schema_path.name}: validation could not be completed: {exc}"]

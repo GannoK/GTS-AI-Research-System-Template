@@ -1,0 +1,42 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+cache-dir = "/tmp/gts-airst-ruff-cache"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "PIE", "SIM", "DTZ", "PLW", "BLE", "RUF"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["E402"]
+"tools/generate_handoff.py" = ["E402"]
+"tools/generate_qualification_bundle.py" = ["E402"]
+"tools/run_methodology_evals.py" = ["E402"]
+
+[tool.ruff.lint.isort]
+known-first-party = [
+  "airst_validate",
+  "assurance_audit",
+  "build_release_evidence",
+  "check_external_references",
+  "check_parent_compatibility",
+  "derivative_fixtures",
+  "generate_handoff",
+  "generate_qualification_bundle",
+  "instantiate_derivative",
+  "parent_snapshot",
+  "resolve_derivative",
+  "run_methodology_evals",
+  "schema_validation",
+  "security_evidence_bridge",
+  "verify_repository",
+]
+
+[tool.mypy]
+python_version = "3.12"
+cache_dir = "/tmp/gts-airst-mypy-cache"
+mypy_path = "tools"
+explicit_package_bases = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = false

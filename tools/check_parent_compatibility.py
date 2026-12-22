@@ -58,7 +58,7 @@ def main() -> int:
         "derived_git_head": git_head(),
     }
     if args.json:
-        print(json.dumps(payload,indent=2))
+        print(json.dumps(payload, indent=2))
     else:
         print(f"COMPATIBILITY={compatibility}")
         print(f"SYNCHRONIZATION={payload['synchronization_state']}")
@@ -66,7 +66,7 @@ def main() -> int:
         print(f"QUALIFICATION={payload['qualification_state']} (not assessed by this technical compatibility check)")
         for reason in reasons:
             print(f"  {reason}")
-    return 0 if compatibility=="COMPATIBLE" else 2
+    return 0 if compatibility == "COMPATIBLE" else 2
 
 
 if __name__ == "__main__":
