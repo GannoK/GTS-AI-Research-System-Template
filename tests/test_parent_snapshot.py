@@ -124,7 +124,7 @@ class ParentSnapshotTests(unittest.TestCase):
 
     def test_rehashing_dirty_content_cannot_masquerade_as_the_tagged_parent(self):
         path = self.parent.root / "INVARIANTS.json"
-        path.write_text(path.read_text() + "\n", encoding="utf-8")
+        path.write_text(path.read_text() + "\n", encoding="utf-8", newline="\n")
         self.parent.refresh_manifest()
         errors = validate_parent_pin(self.parent.parent_pin(), root=self.parent.root)
         self.assertTrue(any("tracked content differs" in error for error in errors), errors)
@@ -132,7 +132,7 @@ class ParentSnapshotTests(unittest.TestCase):
     def test_manifest_contents_are_verified_even_if_its_pinned_hash_matches(self):
         path = self.parent.root / "MANIFEST_SHA256.txt"
         text = path.read_text()
-        path.write_text("0" * 64 + text[64:], encoding="utf-8")
+        path.write_text("0" * 64 + text[64:], encoding="utf-8", newline="\n")
         self.parent.commit_snapshot(refresh_manifest=False)
         errors = validate_parent_pin(self.parent.parent_pin(), root=self.parent.root)
         self.assertTrue(any("checksum mismatch" in error for error in errors), errors)
@@ -140,7 +140,7 @@ class ParentSnapshotTests(unittest.TestCase):
     def test_git_status_cache_flags_cannot_hide_rehashed_local_changes(self):
         self.parent.git("update-index", "--assume-unchanged", "INVARIANTS.json", "MANIFEST_SHA256.txt")
         path = self.parent.root / "INVARIANTS.json"
-        path.write_text(path.read_text() + "\n", encoding="utf-8")
+        path.write_text(path.read_text() + "\n", encoding="utf-8", newline="\n")
         self.parent.refresh_manifest()
         self.assertEqual(self.parent.git("status", "--porcelain", "--untracked-files=no"), "")
         errors = validate_parent_pin(self.parent.parent_pin(), root=self.parent.root)
@@ -148,7 +148,7 @@ class ParentSnapshotTests(unittest.TestCase):
 
     def test_extra_local_files_and_absent_git_identity_are_not_verified(self):
         pin = self.parent.parent_pin()
-        (self.parent.root / "untracked.md").write_text("not part of the release", encoding="utf-8")
+        (self.parent.root / "untracked.md").write_text("not part of the release", encoding="utf-8", newline="\n")
         errors = validate_parent_pin(pin, root=self.parent.root)
         self.assertTrue(any("local parent files differ" in error for error in errors), errors)
         errors = validate_parent_pin(pin, root=self.parent.outputs)

@@ -48,6 +48,10 @@ class ReleasedParent:
                 "tag.gpgsign=false",
                 "-c",
                 "core.hooksPath=/dev/null",
+                "-c",
+                "core.autocrlf=false",
+                "-c",
+                "core.eol=lf",
                 *args,
             ],
             cwd=self.root,
@@ -56,7 +60,7 @@ class ReleasedParent:
         ).strip()
 
     def write_json(self, name: str, value: dict) -> None:
-        (self.root / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+        (self.root / name).write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8", newline="\n")
 
     def refresh_manifest(self) -> None:
         files = sorted(
@@ -74,7 +78,7 @@ class ReleasedParent:
             f"{hashlib.sha256(path.read_bytes()).hexdigest()}  {path.relative_to(self.root).as_posix()}\n"
             for path in files
         )
-        (self.root / "MANIFEST_SHA256.txt").write_text(text, encoding="utf-8")
+        (self.root / "MANIFEST_SHA256.txt").write_text(text, encoding="utf-8", newline="\n")
 
     def commit_snapshot(self, *, refresh_manifest: bool = True) -> None:
         if refresh_manifest:
@@ -132,5 +136,5 @@ class ReleasedParent:
 
     def write_manifest(self, data: dict) -> Path:
         path = self.outputs / "manifest.json"
-        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+        path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
         return path
