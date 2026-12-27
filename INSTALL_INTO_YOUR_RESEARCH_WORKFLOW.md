@@ -6,11 +6,11 @@ AI applications differ in their support for file uploads, project instructions, 
 
 ## 1. Obtain the right version
 
-Current v0.3.0+ distributions (current baseline: **v0.4.0**) use tiered licensing configured in [REUSE.toml](REUSE.toml), [LICENSE](LICENSE), and [NOTICE](NOTICE): `Apache-2.0` for Tier 1A schemas and core validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B tooling and methodology guides, and `CC-BY-4.0` for designated open specification/release-note documents. Non-competing personal, research, and internal commercial workflow adoption is permitted under those terms; competing commercial offerings require separate written authorization.
+Current v0.3.0+ distributions (current baseline: **v0.5.0**) use tiered licensing configured in [REUSE.toml](REUSE.toml), [LICENSE](LICENSE), and [NOTICE](NOTICE): `Apache-2.0` for Tier 1A schemas and core validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B tooling and methodology guides, and `CC-BY-4.0` for designated open specification/release-note documents. Non-competing personal, research, and internal commercial workflow adoption is permitted under those terms; competing commercial offerings require separate written authorization.
 
-The [v0.1.0 GitHub Release](https://github.com/GannoK/GTS-AI-Research-System-Template/releases/tag/v0.1.0) contains historical public-preview archives. A filename ending in `v0.1.0.zip` identifies that earlier distribution and is not a download of the current v0.4.0 release. Historical licensing is explained in [LICENSE_HISTORY.md](LICENSE_HISTORY.md).
+The [v0.1.0 GitHub Release](https://github.com/GannoK/GTS-AI-Research-System-Template/releases/tag/v0.1.0) contains historical public-preview archives. A filename ending in `v0.1.0.zip` identifies that earlier distribution and is not a download of the current v0.5.0 release. Historical licensing is explained in [LICENSE_HISTORY.md](LICENSE_HISTORY.md).
 
-For an authorized current project:
+To start a current project:
 
 1. Obtain the approved repository snapshot or package.
 2. Extract it if it is an archive.
@@ -19,7 +19,7 @@ For an authorized current project:
 
 A **commit ID** identifies a particular saved repository revision. Record the actual ID you used; a branch name such as `main` can point to a different revision later.
 
-If you have not obtained authorization for the current distribution, contact the repository owner through the project's listed GitHub profile or your existing GTS contact. Repository visibility alone does not identify which distribution you are authorized to use.
+No separate authorization is required for non-competing personal, academic, or internal research use: the tiered license grants it directly. A competing commercial offering, or redistribution outside those terms, needs a written agreement — contact the repository owner through the project's listed GitHub profile or your existing GTS contact. Repository visibility alone does not grant rights beyond the license in this copy.
 
 ## 2. Create a workspace for one question
 
@@ -126,7 +126,7 @@ Keep the checked-out parent unchanged. Write derivative manifests and resolution
 4. Resolve the component dispositions and complete the applicable [qualification controls](assurance/CONTROL_DOMAINS.md). Passing an integrity check or creating a manifest does not qualify a derivative.
 5. Record the responsible review disposition and track parent compatibility separately from whether the derivative has adopted newer parent changes.
 
-Pin derivatives only to an existing tagged release (such as `v0.4.0` once published) with matching tag, commit SHA, and manifest hashes. Unreleased commits between tags cannot serve as a qualified released parent.
+Pin derivatives only to an existing tagged release (such as `v0.5.0` once published) with matching tag, commit SHA, and manifest hashes. Unreleased commits between tags cannot serve as a qualified released parent.
 
 ## Maintainer validation setup
 

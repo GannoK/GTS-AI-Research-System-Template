@@ -6,7 +6,8 @@ This repository uses tiered licensing under ADR-IP-0001 and REUSE 3.3 (see LICEN
 - Tier 1B build/release/evaluation tooling and test suites: FSL-1.1-ALv2
 - Tier 1B research guides, prompts, and prose templates: LicenseRef-GTS-Docs-NonCompeting
 - Designated open specification and release-note documents (security/SECURITY_BOUNDARIES.md,
-  RELEASE_NOTES_v0.1.0.md, RELEASE_NOTES_v0.4.0.md): CC-BY-4.0 (documentation only; never code)
+  RELEASE_NOTES_v0.1.0.md, RELEASE_NOTES_v0.4.0.md, RELEASE_NOTES_v0.5.0.md): CC-BY-4.0
+  (documentation only; never code)
 
 User and Customer Output Carve-Out:
 Operators retain 100% ownership of their own input data, local research ledgers, prompts,
