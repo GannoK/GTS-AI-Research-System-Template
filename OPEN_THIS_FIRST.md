@@ -1,6 +1,6 @@
 # Open this first
 
-GTS AI Research System Template (GTS-AIRST) provides guides, prompts, templates, and checks for recording what the evidence supports. You can use it for one research project or, with the required authorization, adapt it into a reusable template for a particular field.
+GTS AI Research System Template (GTS-AIRST) provides guides, prompts, templates, and checks for recording what the evidence supports. You can use it for one research project or adapt it into a reusable template for a particular field: non-competing personal, academic, and internal use is permitted under the tiered license, while a competing commercial template offering needs separate written authorization.
 
 Start with these rules:
 
@@ -19,4 +19,4 @@ For your first research project, follow the [setup guide](INSTALL_INTO_YOUR_RESE
 
 For a reusable domain template, read the [derivative contract](DERIVATIVE_CONTRACT.md). A qualified derivative requires an existing released parent with a matching version, tag, checked-out commit, and hashes. Unspecified domain requirements remain unresolved draft work.
 
-Release **v0.4.0** is declared (`RELEASED`) in [canonical metadata](AIRST_METADATA.json) under the tiered licensing structure defined in `REUSE.toml`, `LICENSE`, and `NOTICE`.
+Release **v0.5.0** is declared (`RELEASED`) in [canonical metadata](AIRST_METADATA.json) under the tiered licensing structure defined in `REUSE.toml`, `LICENSE`, and `NOTICE`. The tag and GitHub Release follow operator sign-off.

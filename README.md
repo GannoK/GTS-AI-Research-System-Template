@@ -8,6 +8,22 @@ Use it to organize research with an AI assistant or to follow the same process y
 
 **Start here:** [Setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) · [Quick start](00_QUICK_START/QUICK_START_ONE_PAGE.md) · [Worked example](09_EXAMPLES/01_FIRST_RESEARCH_PROJECT.md) · [Glossary](10_REFERENCE/01_GLOSSARY.md)
 
+**Current release:** v0.5.0 — Repository Architecture and Public-Readiness Overhaul.
+
+## Distribution and license at a glance (ADR-IP-0001)
+
+Distribution is tiered by artifact type. `REUSE.toml` is the machine-checked source of truth; run `reuse lint` to verify every file's declared license.
+
+GitHub reports this repository's license as **Other (NOASSERTION)** and that is deliberate: the root [`LICENSE`](LICENSE) is a tiered-distribution notice covering three tiers, not one SPDX-identified license. Per-file SPDX identifiers live in `REUSE.toml`.
+
+| Tier | SPDX identifier | Applies to | Intent |
+|---|---|---|---|
+| **1A — Permissive contracts** | `Apache-2.0` | `schemas/**`, `07_TEMPLATES/*.json`, `evals/methodology/*.json`, governance manifests, and the core validators (the other nine modules in `tools/`) | Schemas and integrity checks are meant to be embedded in other people's pipelines. |
+| **1B — Source-available method** | `FSL-1.1-ALv2` for build/release/evaluation tooling and tests; `LicenseRef-GTS-Docs-NonCompeting` for guides, prompts, and prose templates | build/release/evaluation modules in `tools/`, `tests/**`, `.github/**`, `HARDENING/**`, and the research guides | Read, run, and adopt internally; do not resell the method as a competing template. |
+| **Open docs** | `CC-BY-4.0` | `RELEASE_NOTES_v0.1.0.md`, `RELEASE_NOTES_v0.4.0.md`, `RELEASE_NOTES_v0.5.0.md`, `security/SECURITY_BOUNDARIES.md` | Quoting and redistribution with attribution. |
+
+Non-competing personal, academic, and internal research use is permitted under those terms. Competing commercial research-template offerings require separate written authorization. Operators retain 100% ownership of their own input data, local research ledgers, and generated outputs. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`REUSE.toml`](REUSE.toml).
+
 ## What this gives you
 
 The kit helps you keep a research question, its evidence, and the resulting decisions organized.
@@ -58,7 +74,7 @@ Using fictional specifications, it follows the question through source checks, e
 
 To follow the method:
 
-1. Complete the [setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) for your authorized copy.
+1. Complete the [setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) for your copy.
 2. Open the [quick start](00_QUICK_START/QUICK_START_ONE_PAGE.md).
 3. Work through the example alongside your first project.
 4. Use the [final audit](08_CHECKLISTS/04_FINAL_RESEARCH_AUDIT.md) to check the result.
@@ -126,7 +142,7 @@ This documentation uses the following names:
 | Name | Meaning |
 |---|---|
 | **GTS AI Research System Template** | The reusable foundation of research guides, rules, templates, prompts, and checks. |
-| **Topic-specific Research Kit** | An authorized adaptation for a subject, with relevant questions, source criteria, terminology, and methods. |
+| **Topic-specific Research Kit** | An adaptation for a subject, with relevant questions, source criteria, terminology, and methods. |
 | **Research project** | An actual investigation containing collected sources, evidence, claims, uncertainties, and conclusions. |
 
 A topic-specific kit should identify the parent version it uses and explain its changes. Preparing a kit and executing its research steps are separate tasks. Automated preparation or execution depends on the AI environment, tools, and permissions provided.
@@ -139,7 +155,7 @@ A **GTS-AIRST derivative** is a version-pinned adaptation of this template for a
 
 If you are creating a reusable domain template, follow the [derivative setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md#for-derivative-creators) and [derivative contract](DERIVATIVE_CONTRACT.md). These describe parent version pins, declared changes, unresolved domain requirements, and qualification. For an ordinary research project, continue with the quick start above.
 
-The current hardening checkout is an unreleased candidate. Its automated checks do not make it a released, qualified parent for a derivative.
+The v0.5.0 declared baseline in this repository is a released parent declaration in [canonical metadata](AIRST_METADATA.json). Passing automated checks does not by itself qualify a derivative: the parent must carry a matching release tag and commit, and qualification remains a reviewed decision.
 
 ## Find the right guide
 
@@ -253,13 +269,82 @@ A useful operating principle for AI-assisted research is:
 
 </details>
 
+## Repository architecture
+
+Three counts describe the machine-checked surface. Check them against a checkout rather than trusting a badge: `ls schemas/*.schema.json | wc -l`, `ls tools/*.py | wc -l`, and the length of `required_checks` in [`ASSURANCE.json`](ASSURANCE.json).
+
+**9 JSON Schemas** — closed Draft 2020-12 root objects in `schemas/`:
+
+| Schema | Contract |
+|---|---|
+| `airst-metadata.schema.json` | Canonical identity, lineage, and release state (`AIRST_METADATA.json`). |
+| `assurance.schema.json` | Assurance manifest: result states, control domains, required and manual controls. |
+| `component-registry.schema.json` | Component classes and the inheritance permissions each one allows. |
+| `derivative-mutation-manifest.schema.json` | Parent pin plus the sparse set of declared mutations for a derivative. |
+| `invariants.schema.json` | Parent invariants a derivative may not weaken (`INVARIANTS.json`). |
+| `methodology-evals.schema.json` | Evaluation case definitions (`evals/methodology/CASES.json`). |
+| `methodology-result.schema.json` | Retained result records with SHA-256 references to evidence files. |
+| `qualification-bundle.schema.json` | Generated qualification-candidate evidence bundle. |
+| `security-control-evidence.schema.json` | Security-control evidence proposals bridged from external systems. |
+
+**14 tools** in `tools/`:
+
+| Tool | Role |
+|---|---|
+| `verify_repository.py` | Repository integrity gate: manifest, schema, and identity checks; the first check CI runs. |
+| `airst_validate.py` | Identity, historical-path protection, secret exposure, invariants, and component registry. |
+| `assurance_audit.py` | Assurance manifest plus workflow-pinning and least-privilege audit. |
+| `schema_validation.py` | Local Draft 2020-12 validation with no network retrieval. |
+| `run_methodology_evals.py` | Methodology evaluation harness, including fixture `--self-test` mode. |
+| `generate_qualification_bundle.py` | Assembles the qualification-candidate evidence bundle. |
+| `security_evidence_bridge.py` | Validates external security-control evidence before it is recorded. |
+| `instantiate_derivative.py` | Creates a derivative mutation manifest against an exact parent checkout. |
+| `resolve_derivative.py` | Expands sparse declarations into effective component dispositions. |
+| `check_parent_compatibility.py` | Technical compatibility check against the pinned parent. |
+| `parent_snapshot.py` | Validates technical parent identity without granting qualification. |
+| `generate_handoff.py` | Generates a handoff record from a derivative manifest. |
+| `check_external_references.py` | Audits outbound references in the documentation. |
+| `build_release_evidence.py` | Assembles release evidence artifacts for attestation. |
+
+**25 required controls** in `ASSURANCE.json`, split across the control domains: 8 `RI` (repository integrity), 14 `MV` (methodology validation), and 3 `DQ` (derivative qualification). A further **6 manual controls** — 2 `MV`, 3 `RO` (research-output qualification), and 1 `DQ` — cannot be automated: they record judgments that need a named human reviewer. The `RO` domain is currently represented entirely by those manual controls.
+
+Passing 25 automated checks proves that the repository is internally consistent. It does not prove that a research conclusion is true, and it does not award qualification.
+
+## Offline verification quickstart
+
+Four commands reproduce the core gate set locally. Only the first needs the network, and it verifies every dependency against a SHA-256 hash.
+
+```bash
+python -m pip install --require-hashes --no-deps -r requirements-dev.txt
+python -B tools/verify_repository.py
+python -B -m unittest discover -s tests -v
+unshare -rn python3 -B tools/airst_validate.py
+```
+
+The second command compares every tracked file against `MANIFEST_SHA256.txt` and validates the metadata schemas. The third runs the full unit suite, including the negative-path tests that must fail closed. The fourth re-validates identity and historical-path protection with no network namespace at all, so a pass cannot depend on a remote lookup.
+
+Add `reuse lint` for license coverage and `ruff check --cache-dir /tmp/ruff-airst tools tests` plus `mypy --cache-dir /tmp/mypy-airst tools tests` for the static-analysis gates. Keep those cache directories outside the worktree; they are not tracked and must not appear in the manifest.
+
+## PSI Architecture crosswalk
+
+This repository is a research-operations artifact set. Where its governance overlaps the PSI Architecture (v0.1.1) documents, the mapping is deliberate and narrow — **mapped to**, not *conformant with*, and never *certified against* anything.
+
+| PSI anchor | Meaning there | Where it appears here |
+|---|---|---|
+| `PSI-RES-OPS-0001` | Research-operations charter: epistemic firewall, honest failure, deterministic promotion of claims | Claim discipline in this README, `OPEN_THIS_FIRST.md`, and the methodology controls: model output is a lead, not evidence; only deterministic checks promote state. |
+| `ADR-SEC-0000` | Security boundary and governance rules | `security/security_profile.yaml` (`gts.security.boundaries/v1.1`), `security/SECURITY_BOUNDARIES.md`, and the `RI-WORKFLOW-PINS` / `RI-LEAST-PRIVILEGE` controls. |
+| `ADR-IP-0001` | Tiered IP model: permissive contracts, source-available method, reserved brand | `REUSE.toml`, `LICENSE`, `NOTICE`, and the distribution table above. |
+| `gts.psi.assurance_evidence.v1` | Assurance evidence record shape | `schemas/qualification-bundle.schema.json`, `schemas/security-control-evidence.schema.json`, and the bundle emitted by `tools/generate_qualification_bundle.py`. |
+
+Those identifiers belong to the PSI architecture. They are named here to make the crosswalk auditable, not to import authority into this repository: a domain's authoritative standards and your own reviewing authority remain authoritative over anything in this kit.
+
 ## Current baseline and downloads
 
-**v0.4.0 — CI/CD Hardening, CodeQL SAST, Governance Baseline, and Tiered Licensing**
+**v0.5.0 — Repository Architecture and Public-Readiness Overhaul**
 
-v0.4.0 is declared (`RELEASED`) as the current hardened parent baseline with cross-OS CI verification (`verify` + `verify-windows`), CodeQL SAST, `zizmor` + `actionlint` workflow security auditing, cache-safe `ruff` + `mypy` checks, closed Draft 2020-12 schemas, `ADR-SEC-0000` v1.1 governance (`security/security_profile.yaml`, `security/SECURITY_BOUNDARIES.md`), and reconciled REUSE 3.3 tiered licensing. See the [v0.4.0 release notes](RELEASE_NOTES_v0.4.0.md), [canonical metadata](AIRST_METADATA.json), and [changelog](CHANGELOG.md).
+v0.5.0 is declared (`RELEASED`) in [canonical metadata](AIRST_METADATA.json) with `next_planned_version: 0.6.0`. It adds the architecture catalog, the public-readiness restructure of this README, the ADR-IP-0001 distribution table, the PSI-Architecture crosswalk, `CHANGELOG.md` and `RELEASE_NOTES_v0.5.0.md` as tracked history, and a `ruff` upgrade to `0.17.8` with `mypy` held at `1.20.2`. See the [v0.5.0 release notes](RELEASE_NOTES_v0.5.0.md), [canonical metadata](AIRST_METADATA.json), and [changelog](CHANGELOG.md).
 
-For unreleased commits beyond a tagged release, record the exact commit SHA as well as the release base. Prior onboarding and reconciliation milestones remain archived in the [v0.2.1 release notes](RELEASE_NOTES_v0.2.1.md) and [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
+The annotated `v0.5.0` tag, the GitHub Release, and the release attestation are published only after operator sign-off; an untagged checkout is a commit, not a release, and should be cited by exact commit SHA. Prior milestones remain archived in the [v0.4.0 release notes](RELEASE_NOTES_v0.4.0.md), the [v0.2.1 release notes](RELEASE_NOTES_v0.2.1.md), and the [PR #9 reconciliation record](HARDENING/PR-9-RECONCILIATION-2026-10-11.md).
 
 ## I want you to break this
 
@@ -279,9 +364,15 @@ Concrete criticism is more useful than praise. If possible, identify the failure
 
 Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
-Current v0.3.0+ distributions (current baseline: v0.4.0) use tiered licensing configured in `REUSE.toml`, `LICENSE`, and `NOTICE`: `Apache-2.0` for Tier 1A schemas and core validators, `FSL-1.1-ALv2` / `LicenseRef-GTS-Docs-NonCompeting` for Tier 1B build/eval tooling and methodology materials, and `CC-BY-4.0` for designated open specification/release-note documents. Operators retain 100% ownership of their own inputs, local research ledgers, and generated outputs.
+v0.3.0+ distributions (current baseline: **v0.5.0**) are tiered under `ADR-IP-0001` and configured in [`REUSE.toml`](REUSE.toml), [`LICENSE`](LICENSE), and [`NOTICE`](NOTICE). The table near the top of this file is the summary; `REUSE.toml` is the authority, and `reuse lint` is the check. Operators retain 100% ownership of their own input data, local research ledgers, and generated outputs.
 
 Historical v0.1.0 copies distributed under CC BY 4.0 remain governed by that historical grant. See `LICENSE_HISTORY.md`.
+
+## Support the project
+
+If this kit saved you time, you can fund continued work on it at **https://github.com/sponsors/GannoK**.
+
+Sponsorship buys no license exception, no qualification decision, and no priority review of a research claim. The method stays falsifiable regardless of who funds it.
 
 ## Contributions
 

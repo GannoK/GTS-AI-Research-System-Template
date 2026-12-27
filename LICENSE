@@ -1,4 +1,4 @@
-GTS AI RESEARCH SYSTEM TEMPLATE — TIERED RELEASE DISTRIBUTION (v0.3.0+ / v0.4.0)
+GTS AI RESEARCH SYSTEM TEMPLATE — TIERED RELEASE DISTRIBUTION (v0.3.0+ / v0.5.0)
 
 Copyright (c) 2026 Kyle Gannon (Guild Technology Solutions).
 
@@ -24,7 +24,8 @@ This repository uses tiered licensing governed by REUSE.toml, NOTICE, and LICENS
 3. DESIGNATED OPEN SPECIFICATION AND RELEASE-NOTE DOCUMENTS (CC-BY-4.0)
    Historical v0.1.0 release notes (RELEASE_NOTES_v0.1.0.md) and designated open
    specification/release-note documents explicitly mapped to CC-BY-4.0 in REUSE.toml
-   (security/SECURITY_BOUNDARIES.md and RELEASE_NOTES_v0.4.0.md) are licensed under
+   (security/SECURITY_BOUNDARIES.md, RELEASE_NOTES_v0.4.0.md, and
+   RELEASE_NOTES_v0.5.0.md) are licensed under
    Creative Commons Attribution 4.0 International (see LICENSES/CC-BY-4.0.txt).
    CC-BY-4.0 never applies to executable source code.
 

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 title: "GTS AI Research System Template"
-message: "If authorized to use or reference this project, cite the declared release used; for unreleased development state, cite the exact repository commit. The version and release date below identify the last declared release."
+message: "Cite the declared release used; for unreleased development state, cite the exact repository commit. The version and release date below identify the last declared release."
 type: software
 authors:
   - family-names: "Gannon"
     given-names: "Kyle"
-version: "0.4.0"
-date-released: "2026-12-22"
+version: "0.5.0"
+date-released: "2026-12-27"
 repository-code: "https://github.com/GannoK/GTS-AI-Research-System-Template"
 license-url: "https://github.com/GannoK/GTS-AI-Research-System-Template/blob/main/LICENSE"

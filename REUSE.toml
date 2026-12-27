@@ -67,6 +67,7 @@ SPDX-License-Identifier = "Apache-2.0"
 path = [
   "RELEASE_NOTES_v0.1.0.md",
   "RELEASE_NOTES_v0.4.0.md",
+  "RELEASE_NOTES_v0.5.0.md",
   "security/SECURITY_BOUNDARIES.md",
 ]
 precedence = "override"
