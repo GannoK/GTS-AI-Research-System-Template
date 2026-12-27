@@ -18,8 +18,8 @@ GitHub reports this repository's license as **Other (NOASSERTION)** and that is 
 
 | Tier | SPDX identifier | Applies to | Intent |
 |---|---|---|---|
-| **1A — Permissive contracts** | `Apache-2.0` | `schemas/**`, `07_TEMPLATES/*.json`, `evals/methodology/*.json`, governance manifests, and the core validators | Schemas and integrity checks are meant to be embedded in other people's pipelines. |
-| **1B — Source-available method** | `FSL-1.1-ALv2` for build/release/evaluation tooling and tests; `LicenseRef-GTS-Docs-NonCompeting` for guides, prompts, and prose templates | `tools/**` build/release/eval code, `tests/**`, `.github/**`, and the research guides | Read, run, and adopt internally; do not resell the method as a competing template. |
+| **1A — Permissive contracts** | `Apache-2.0` | `schemas/**`, `07_TEMPLATES/*.json`, `evals/methodology/*.json`, governance manifests, and the core validators (the other nine modules in `tools/`) | Schemas and integrity checks are meant to be embedded in other people's pipelines. |
+| **1B — Source-available method** | `FSL-1.1-ALv2` for build/release/evaluation tooling and tests; `LicenseRef-GTS-Docs-NonCompeting` for guides, prompts, and prose templates | build/release/evaluation modules in `tools/`, `tests/**`, `.github/**`, `HARDENING/**`, and the research guides | Read, run, and adopt internally; do not resell the method as a competing template. |
 | **Open docs** | `CC-BY-4.0` | `RELEASE_NOTES_v0.1.0.md`, `RELEASE_NOTES_v0.4.0.md`, `RELEASE_NOTES_v0.5.0.md`, `security/SECURITY_BOUNDARIES.md` | Quoting and redistribution with attribution. |
 
 Non-competing personal, academic, and internal research use is permitted under those terms. Competing commercial research-template offerings require separate written authorization. Operators retain 100% ownership of their own input data, local research ledgers, and generated outputs. See [`LICENSE`](LICENSE), [`NOTICE`](NOTICE), and [`REUSE.toml`](REUSE.toml).
@@ -74,7 +74,7 @@ Using fictional specifications, it follows the question through source checks, e
 
 To follow the method:
 
-1. Complete the [setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) for your authorized copy.
+1. Complete the [setup](INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md) for your copy.
 2. Open the [quick start](00_QUICK_START/QUICK_START_ONE_PAGE.md).
 3. Work through the example alongside your first project.
 4. Use the [final audit](08_CHECKLISTS/04_FINAL_RESEARCH_AUDIT.md) to check the result.
@@ -142,7 +142,7 @@ This documentation uses the following names:
 | Name | Meaning |
 |---|---|
 | **GTS AI Research System Template** | The reusable foundation of research guides, rules, templates, prompts, and checks. |
-| **Topic-specific Research Kit** | An authorized adaptation for a subject, with relevant questions, source criteria, terminology, and methods. |
+| **Topic-specific Research Kit** | An adaptation for a subject, with relevant questions, source criteria, terminology, and methods. |
 | **Research project** | An actual investigation containing collected sources, evidence, claims, uncertainties, and conclusions. |
 
 A topic-specific kit should identify the parent version it uses and explain its changes. Preparing a kit and executing its research steps are separate tasks. Automated preparation or execution depends on the AI environment, tools, and permissions provided.

@@ -6,7 +6,7 @@
 - Declared the lockstep release state as `0.5.0` with `next_planned_version: 0.6.0` across `AIRST_METADATA.json`, `PACK_METADATA.json`, and `CITATION.cff`. The declared date is 2026-12-27; no tag, GitHub Release, or attestation is published without operator sign-off.
 - Removed the contradictory v0.2.0-era authorization caveat for permitted non-competing personal, academic, and internal research use from `INSTALL_INTO_YOUR_RESEARCH_WORKFLOW.md`, `OPEN_THIS_FIRST.md`, and `CITATION.cff`, while keeping the written-authorization requirement for competing commercial template offerings.
 - Upgraded the hash-locked `ruff` pin to `0.17.8` in `requirements-lint.txt` with 18 wheel SHA-256 hashes, held `mypy==1.20.2`, and added a Dependabot ignore range of `>= 2.4.0, < 2.6.0` for `mypy`.
-- Added `RELEASE_NOTES_v0.5.0.md` to `REUSE.toml` under `CC-BY-4.0` and to `NOTICE`, `LICENSE`, `COPYRIGHT.md`, `ATTRIBUTION.md`, and `LEGAL/README.md`.
+- Added `RELEASE_NOTES_v0.5.0.md` to `REUSE.toml` under `CC-BY-4.0` and to `NOTICE`, `LICENSE`, and `COPYRIGHT.md`, and advanced `ATTRIBUTION.md` and `LEGAL/README.md` to the `v0.5.0` baseline.
 - Renamed the improvement issue-template heading from `Beginner usability impact` to `Practitioner usability impact`.
 - Regenerated the LF-normalized `MANIFEST_SHA256.txt`. Changes were committed locally only: no push, merge, tag, or Dependabot PR closure.
 
